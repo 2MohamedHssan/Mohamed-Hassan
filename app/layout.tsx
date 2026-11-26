@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/navbar/Navbar";
 import Footer from "@/components/layout/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Mohamed Hassan",
-  description: "Mohamed Hassan is a freelance web developer and designer specializing in creating responsive and user-friendly websites. With a passion for coding and design, Mohamed has worked on various projects, delivering high-quality solutions to clients worldwide.",
+  title: "Mohamed Hassan | Front-End Developer & 3D Interactive Specialist",
+  description: "Front-End Developer specializing in React, Next.js, TypeScript, and Three.js / WebGL high-performance web applications.",
 };
 
 export default function RootLayout({
@@ -27,13 +16,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col font-sans">
         <Navbar />
         {children}
         <Footer />
-        </body>
+      </body>
     </html>
   );
 }

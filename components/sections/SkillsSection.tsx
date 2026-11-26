@@ -119,15 +119,6 @@ function ReduxIcon({ className = 'w-6 h-6' }: { className?: string }) {
   );
 }
 
-function NodeIcon({ className = 'w-6 h-6' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 128 128" fill="#F59E0B">
-      <path d="M64 8.7L12.4 38.5v59.6L64 128l51.6-29.8V38.5L64 8.7zm38.8 82.3L64 113.3 25.2 91V43.8L64 21.4l38.8 22.4v47.2z" />
-      <path d="M64 36.8L38.4 51.6v29.6L64 96l25.6-14.8V51.6L64 36.8z" />
-    </svg>
-  );
-}
-
 function SupabaseIcon({ className = 'w-6 h-6' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 109 113" fill="none">
@@ -141,45 +132,6 @@ function StrapiIcon({ className = 'w-6 h-6' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 128 128" fill="#F59E0B">
       <path d="M22 22h42v42H22V22zm0 42h42v42H22V64zm42 0h42v42H64V64zm0-42l42 42H64V22z" />
-    </svg>
-  );
-}
-
-function MongoIcon({ className = 'w-6 h-6' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 128 128" fill="#F59E0B">
-      <path d="M64 2c-3.2 0-27.4 28.5-27.4 67 0 29.8 17.4 51.5 25.4 57 1.2.8 2.8.8 4 0 8-5.5 25.4-27.2 25.4-57 0-38.5-24.2-67-27.4-67z" />
-    </svg>
-  );
-}
-
-function GraphQLIcon({ className = 'w-6 h-6' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 100 100" fill="#F59E0B">
-      <path d="M50 12l32.9 19v38L50 88 17.1 69V31L50 12zm0 6.9L22.1 34.5v31L50 81.1l27.9-15.6v-31L50 18.9z" />
-      <circle cx="50" cy="12" r="7" />
-      <circle cx="82.9" cy="31" r="7" />
-      <circle cx="82.9" cy="69" r="7" />
-      <circle cx="50" cy="88" r="7" />
-      <circle cx="17.1" cy="69" r="7" />
-      <circle cx="17.1" cy="31" r="7" />
-    </svg>
-  );
-}
-
-function MySQLIcon({ className = 'w-6 h-6' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 128 128" fill="#F59E0B">
-      <path d="M64 12c-28.7 0-52 23.3-52 52s23.3 52 52 52 52-23.3 52-52-23.3-52-52-52zm-6 26c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6 2.7-6 6-6zm24 50c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm-36 0H34v-8h12v8zm36-24H34v-8h48v8z" />
-    </svg>
-  );
-}
-
-function PHPIcon({ className = 'w-6 h-6' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 128 128">
-      <ellipse cx="64" cy="64" rx="58" ry="36" fill="#18181b" stroke="#F59E0B" strokeWidth="4" />
-      <text x="64" y="76" fill="#F59E0B" fontSize="32" fontWeight="bold" fontFamily="monospace" textAnchor="middle">PHP</text>
     </svg>
   );
 }
@@ -267,14 +219,8 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     number: '03',
     title: 'Backend & Cloud Services',
     skills: [
-      { name: 'Node.js', role: 'Runtime Microservices', icon: NodeIcon },
-      { name: 'Express.js', role: 'RESTful Endpoints', icon: NodeIcon },
       { name: 'Supabase', role: 'PostgreSQL & Real-Time', icon: SupabaseIcon },
       { name: 'Strapi CMS', role: 'Headless Content API', icon: StrapiIcon },
-      { name: 'MongoDB', role: 'NoSQL Document Store', icon: MongoIcon },
-      { name: 'MySQL', role: 'Relational Database', icon: MySQLIcon },
-      { name: 'PHP', role: 'Server Scripting', icon: PHPIcon },
-      { name: 'GraphQL', role: 'Typed API Queries', icon: GraphQLIcon },
     ],
   },
   {
@@ -328,7 +274,7 @@ export default function SkillsSection() {
       className="relative w-full min-h-screen bg-[#000000] text-white py-24 md:py-32 px-6 md:px-14 lg:px-20 overflow-hidden select-none border-t border-amber-500/20"
     >
       {/* Ambient Gold Halo */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full blur-[200px] pointer-events-none opacity-15 bg-amber-500/20" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-175 h-100 rounded-full blur-[200px] pointer-events-none opacity-15 bg-amber-500/20" />
 
       <div className="relative z-10 max-w-7xl mx-auto w-full">
         {/* ================= SECTION HEADER ================= */}
@@ -340,7 +286,7 @@ export default function SkillsSection() {
 
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight text-white">
             SKILLS &{' '}
-            <span className="bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-amber-200 via-amber-400 to-amber-500 bg-clip-text text-transparent">
               EXPERTISE
             </span>
           </h2>
@@ -362,7 +308,7 @@ export default function SkillsSection() {
                 <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
                   {category.title}
                 </h3>
-                <span className="text-[11px] font-mono text-zinc-400 ml-auto bg-white/[0.04] border border-white/10 px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-mono text-zinc-400 ml-auto bg-white/4 border border-white/10 px-2.5 py-0.5 rounded-full">
                   {category.skills.length} Techs
                 </span>
               </div>
