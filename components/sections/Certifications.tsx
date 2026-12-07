@@ -43,12 +43,15 @@ export default function Certifications() {
         },
       });
 
-      // Synchronize measurements after layout stabilizes
-      const timer = setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 150);
+      // Synchronize measurements after layout & images stabilize
+      const refreshLayout = () => ScrollTrigger.refresh();
+      const timer = setTimeout(refreshLayout, 180);
+      window.addEventListener('load', refreshLayout);
 
-      return () => clearTimeout(timer);
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener('load', refreshLayout);
+      };
     }, section);
 
     return () => {
@@ -60,13 +63,13 @@ export default function Certifications() {
     <section
       id="certifications"
       ref={sectionRef}
-      className="relative h-screen overflow-hidden bg-[#000000] text-white border-t border-amber-500/20 select-none"
+      className="relative z-45 isolate h-screen overflow-hidden bg-[#000000] text-white border-t border-amber-500/20 select-none"
     >
       {/* Top Section Header HUD */}
       <div className="absolute top-8 left-6 md:left-14 z-20 pointer-events-none">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-xs tracking-[0.2em] uppercase mb-2 shadow-[0_0_20px_rgba(245,158,11,0.15)]">
           <Award className="w-3.5 h-3.5 text-amber-400" />
-          <span>03 // VERIFIED CREDENTIALS</span>
+          <span>05 // VERIFIED CREDENTIALS</span>
         </div>
         <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
           CERTIFIED{' '}

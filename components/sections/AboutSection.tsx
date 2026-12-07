@@ -5,7 +5,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import {
-  Sparkles,
   Cpu,
   Box,
   Mail,
@@ -14,7 +13,6 @@ import {
   Check,
   GraduationCap,
   MapPin,
-  ArrowUpRight,
   ShieldCheck,
   Terminal,
 } from 'lucide-react';
@@ -40,13 +38,22 @@ function LinkedinIcon({ className = 'w-4 h-4' }: { className?: string }) {
   );
 }
 
+function WhatsAppIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  );
+}
+
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const email = 'mohamed.web.contactme@gmail.com';
-  const phone = '01013026172';
+  const phone = '01121702436';
+  const whatsapp = '01013026172';
 
   const copyEmail = () => {
     navigator.clipboard.writeText(email);
@@ -209,7 +216,7 @@ export default function AboutSection() {
                   <div className="p-4 rounded-xl bg-black/85 backdrop-blur-xl border border-amber-500/30 shadow-2xl">
                     <h3 className="text-xl font-black tracking-tight text-white flex items-center justify-between">
                       <span>MOHAMED HASSAN</span>
-                      <Sparkles className="w-4 h-4 text-amber-400" />
+                      <ShieldCheck className="w-4 h-4 text-amber-400" />
                     </h3>
                     <p className="text-xs font-mono text-amber-300 tracking-wide mt-0.5">
                       Front-End Developer
@@ -304,7 +311,7 @@ export default function AboutSection() {
                 <div className="flex items-start justify-between gap-4 mb-2">
                   <div className="flex items-center gap-3">
                     <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 group-hover:scale-110 transition-transform">
-                      <Sparkles className="w-5 h-5" />
+                      <Terminal className="w-5 h-5" />
                     </div>
                     <div>
                       <h4 className="text-base sm:text-lg font-bold text-white tracking-tight">
@@ -354,16 +361,29 @@ export default function AboutSection() {
               {/* Call */}
               <a
                 href={`tel:${phone}`}
+                title="Call"
                 className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono text-white transition-colors"
               >
                 <Phone className="w-4 h-4 text-amber-400" />
                 <span>{phone}</span>
               </a>
 
+              {/* WhatsApp */}
+              <a
+                href={`https://wa.me/2${whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                title="WhatsApp"
+                className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-mono text-amber-300 transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4 text-amber-400" />
+                <span>WhatsApp • {whatsapp}</span>
+              </a>
+
               {/* Social Channels */}
               <div className="flex items-center gap-2">
                 <a
-                  href="https://github.com"
+                  href="https://github.com/2MohamedHssan"
                   target="_blank"
                   rel="noreferrer"
                   title="GitHub"
@@ -373,7 +393,7 @@ export default function AboutSection() {
                 </a>
 
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/med0-hassan/"
                   target="_blank"
                   rel="noreferrer"
                   title="LinkedIn"

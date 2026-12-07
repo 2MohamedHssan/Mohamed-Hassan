@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Terminal } from 'lucide-react';
+import { Terminal, Layers, Workflow, Smartphone, Globe } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -92,29 +92,11 @@ function TailwindIcon({ className = 'w-6 h-6' }: { className?: string }) {
   );
 }
 
-function ViteIcon({ className = 'w-6 h-6' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 128 128">
-      <path fill="#F59E0B" d="M125.7 17.5L66.7 122.9c-1.1 2-4.1 2-5.3 0L2.3 17.5c-1.3-2.3.6-5.1 3.2-4.7l58 9.7c.3.1.7.1 1 0l58-9.7c2.6-.4 4.5 2.4 3.2 4.7z" />
-      <path fill="#FFFFFF" d="M64 25.4L44.8 62.9h15.4l-7.7 25.6 23.1-33.3H60.2L64 25.4z" />
-    </svg>
-  );
-}
-
-function BootstrapIcon({ className = 'w-6 h-6' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 128 128" fill="#F59E0B">
-      <rect width="128" height="128" rx="28" fill="#18181b" stroke="#F59E0B" strokeWidth="6" />
-      <path fill="#F59E0B" d="M42 35h26.4c12.2 0 19.3 6.1 19.3 15.3 0 6.6-4.2 11.9-10.7 13.5v.4c7.9 1.4 13.2 7.3 13.2 14.8 0 10.6-8.2 17-21.8 17H42V35zm14.3 11.6v15.3h10.9c5.2 0 8.3-2.6 8.3-7.6 0-5.1-3.1-7.7-8.3-7.7H56.3zm0 26.6v16.7h12.4c5.7 0 9.2-2.9 9.2-8.3 0-5.4-3.5-8.4-9.2-8.4H56.3z" />
-    </svg>
-  );
-}
-
 function ReduxIcon({ className = 'w-6 h-6' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 128 128" fill="#F59E0B">
-      <path d="M88.5 45.4C82.8 35.7 72.8 30 64 30c-4.4 0-8.6 1.4-12.3 4-2.8 2-5.1 4.7-6.9 7.8-7.9 14-4.8 32 7.1 42.4 8.7 7.7 21 9.9 31.7 5.7 2.7-1 5.2-2.4 7.4-4.1 6.8-5.4 10.9-13.6 11.2-22.3.4-9.3-3.9-18.4-11.7-24.1z" />
-      <circle cx="64" cy="64" r="8" fill="#FFF" />
+      <path d="M88.5 76.2c-2.8 0-5.3 1.4-6.9 3.5-8.9-1.1-17-6.3-21.9-14.4 5-3.3 8.1-9.2 7.5-15.6-.7-7.7-6.8-13.9-14.5-14.6-8.4-.7-15.7 5.3-16.8 13.4-.8 5.9 1.7 11.7 6.3 15.2-3.4 9.1-11.2 15.7-20.9 17.5-1.5-2.6-4.3-4.3-7.6-4.3-4.9 0-8.9 4-8.9 8.9 0 4.9 4 8.9 8.9 8.9 3.8 0 7-2.4 8.3-5.7 11.9-2 21.8-9.5 26.8-20 4.8 6.9 12.1 11.7 20.6 13.1-.4 1-.6 2.1-.6 3.3 0 4.9 4 8.9 8.9 8.9s8.9-4 8.9-8.9c0-4.9-4-8.9-8.9-8.9z" />
+      <circle cx="51.2" cy="51.2" r="5" fill="#FFF" />
     </svg>
   );
 }
@@ -122,16 +104,18 @@ function ReduxIcon({ className = 'w-6 h-6' }: { className?: string }) {
 function SupabaseIcon({ className = 'w-6 h-6' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 109 113" fill="none">
-      <path d="M65.4801 109.804C62.7001 113.279 57.0601 111.459 56.8801 107.039L54.7901 55.4389H99.4101C107.57 55.4389 112.16 64.8189 107.03 71.2189L65.4801 109.804Z" fill="#F59E0B" />
-      <path d="M43.5199 3.19598C46.2999 -0.279024 51.9399 1.54098 52.1199 5.96098L54.2099 57.561H9.58988C1.42988 57.561 -3.16012 48.181 1.96988 41.781L43.5199 3.19598Z" fill="#FDE68A" />
+      <path d="M63.7076 110.284C60.8481 113.885 55.0502 111.912 54.9813 107.314L53.9738 40.0627L99.1935 40.0627C107.384 40.0627 111.952 49.5228 106.859 55.9374L63.7076 110.284Z" fill="#F59E0B" />
+      <path d="M45.317 2.07103C48.1765 -1.53037 53.9745 0.442937 54.0434 5.041L54.4849 72.2922H9.83113C1.64038 72.2922 -2.92775 62.8321 2.1655 56.4175L45.317 2.07103Z" fill="#FFF" />
     </svg>
   );
 }
 
 function StrapiIcon({ className = 'w-6 h-6' }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 128 128" fill="#F59E0B">
-      <path d="M22 22h42v42H22V22zm0 42h42v42H22V64zm42 0h42v42H64V64zm0-42l42 42H64V22z" />
+    <svg className={className} viewBox="0 0 128 128">
+      <path fill="#F59E0B" d="M44.5 16h67.5v67.5H78.2V49.8H44.5V16z" />
+      <path fill="#FFF" d="M44.5 49.8h33.7v33.7H44.5V49.8z" opacity="0.6" />
+      <path fill="#D97706" d="M10.8 49.8h33.7v33.7H10.8V49.8zM44.5 83.5h33.7v33.7H44.5V83.5z" />
     </svg>
   );
 }
@@ -169,11 +153,20 @@ function JestIcon({ className = 'w-6 h-6' }: { className?: string }) {
   );
 }
 
-function ZodIcon({ className = 'w-6 h-6' }: { className?: string }) {
+function SassIcon({ className = 'w-6 h-6' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 128 128">
-      <rect width="128" height="128" rx="28" fill="#18181b" stroke="#F59E0B" strokeWidth="6" />
-      <path fill="#F59E0B" d="M32 38h64v14L54 84h42v14H32V84l42-32H32V38z" />
+      <rect width="128" height="128" rx="28" fill="#18181b" stroke="#F59E0B" strokeWidth="5" />
+      <text x="64" y="76" fill="#F59E0B" fontSize="34" fontWeight="bold" fontFamily="monospace" textAnchor="middle">SCSS</text>
+    </svg>
+  );
+}
+
+function ZustandIcon({ className = 'w-6 h-6' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 128 128">
+      <circle cx="64" cy="64" r="54" fill="#18181b" stroke="#F59E0B" strokeWidth="6" />
+      <path fill="#F59E0B" d="M38 42h52v11L53 79h37v11H38V79l37-26H38V42z" />
     </svg>
   );
 }
@@ -194,25 +187,30 @@ interface SkillCategory {
 const SKILL_CATEGORIES: SkillCategory[] = [
   {
     number: '01',
-    title: 'Front-End Architecture',
+    title: 'Front-End & 3D Architecture',
     skills: [
-      { name: 'Next.js 16', role: 'App Router & RSC', icon: NextIcon },
-      { name: 'React 19', role: 'Concurrent & Hooks', icon: ReactIcon },
+      { name: 'React', role: 'Concurrent UI & Hooks', icon: ReactIcon },
+      { name: 'Next.js', role: 'App Router & SSR', icon: NextIcon },
+      { name: 'React Native (Expo)', role: 'Cross-Platform Mobile', icon: Smartphone },
       { name: 'TypeScript', role: 'Strict Type Safety', icon: TypeScriptIcon },
       { name: 'JavaScript', role: 'ESNext & Async', icon: JavaScriptIcon },
-      { name: 'Tailwind CSS', role: 'Modern Utility Styling', icon: TailwindIcon },
-      { name: 'HTML5', role: 'Semantic Web & DOM', icon: HTML5Icon },
-      { name: 'CSS3', role: 'Keyframes & Layouts', icon: CSS3Icon },
-      { name: 'Vite', role: 'Fast Tooling & HMR', icon: ViteIcon },
-      { name: 'Bootstrap', role: 'Responsive Grid', icon: BootstrapIcon },
+      { name: 'Three.js', role: '3D Scenes & WebGL', icon: ThreeJSIcon },
+      { name: 'GSAP', role: 'ScrollTrigger & Motion', icon: GSAPIcon },
+      { name: 'HTML5', role: 'Semantic Markup', icon: HTML5Icon },
+      { name: 'CSS3', role: 'Layouts & Keyframes', icon: CSS3Icon },
     ],
   },
   {
     number: '02',
-    title: '3D Spatial & Motion',
+    title: 'UI Styling, State & APIs',
     skills: [
-      { name: 'Three.js', role: '3D Scenes & Shaders', icon: ThreeJSIcon },
-      { name: 'GSAP 3', role: 'ScrollTrigger & Motion', icon: GSAPIcon },
+      { name: 'Tailwind CSS', role: 'Utility Design System', icon: TailwindIcon },
+      { name: 'SCSS', role: 'Modular Stylesheets', icon: SassIcon },
+      { name: 'Shadcn UI', role: 'Accessible Primitives', icon: Layers },
+      { name: 'Redux Toolkit', role: 'Global State Sync', icon: ReduxIcon },
+      { name: 'Zustand', role: 'Lightweight Store', icon: ZustandIcon },
+      { name: 'React Query', role: 'Server State Caching', icon: ReactIcon },
+      { name: 'Axios & REST APIs', role: 'Typed API Integration', icon: Globe },
     ],
   },
   {
@@ -225,13 +223,11 @@ const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     number: '04',
-    title: 'State, QA & Dev Tools',
+    title: 'Testing, CI/CD & Tooling',
     skills: [
-      { name: 'React Query', role: 'Server State Caching', icon: ReactIcon },
-      { name: 'Redux Toolkit', role: 'Global Store Sync', icon: ReduxIcon },
-      { name: 'Zod', role: 'Runtime Schema Validation', icon: ZodIcon },
-      { name: 'Playwright', role: 'Automated E2E Testing', icon: Terminal },
       { name: 'Jest', role: 'Unit & Snapshot Tests', icon: JestIcon },
+      { name: 'Playwright', role: 'Automated E2E Testing', icon: Terminal },
+      { name: 'Monorepo (Rush)', role: 'Scalable Workspace', icon: Workflow },
       { name: 'Git', role: 'Version Control', icon: GitIcon },
       { name: 'GitHub Actions', role: 'CI/CD Automation', icon: GitHubIcon },
     ],
@@ -259,6 +255,7 @@ export default function SkillsSection() {
             trigger: section,
             start: 'top 80%',
             refreshPriority: 5,
+            once: true,
           },
         }
       );
@@ -271,10 +268,16 @@ export default function SkillsSection() {
     <section
       id="skills"
       ref={sectionRef}
-      className="relative w-full min-h-screen bg-[#000000] text-white py-24 md:py-32 px-6 md:px-14 lg:px-20 overflow-hidden select-none border-t border-amber-500/20"
+      className="relative z-20 isolate w-full min-h-screen bg-[#000000] text-white py-24 md:py-32 px-6 md:px-14 lg:px-20 overflow-hidden select-none border-t border-amber-500/20"
     >
-      {/* Ambient Gold Halo */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-175 h-100 rounded-full blur-[200px] pointer-events-none opacity-15 bg-amber-500/20" />
+      {/* Subtle Ambient Gold Radial Lighting (Zero CSS blur) */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 60% 35% at 50% 25%, rgba(245,158,11,0.08) 0%, transparent 70%)',
+        }}
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto w-full">
         {/* ================= SECTION HEADER ================= */}
@@ -285,14 +288,14 @@ export default function SkillsSection() {
           </div>
 
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight text-white">
-            SKILLS &{' '}
+            SKILLS &amp;{' '}
             <span className="bg-linear-to-r from-amber-200 via-amber-400 to-amber-500 bg-clip-text text-transparent">
               EXPERTISE
             </span>
           </h2>
 
           <p className="text-xs sm:text-sm text-zinc-400 font-light mt-3 leading-relaxed">
-            Core technologies and modern tools I leverage to engineer responsive, high-performance web applications.
+            Core technologies and modern tools I leverage to engineer responsive, high-performance web and 3D applications.
           </p>
         </div>
 
@@ -300,7 +303,6 @@ export default function SkillsSection() {
         <div className="space-y-12">
           {SKILL_CATEGORIES.map((category) => (
             <div key={category.number} className="skill-category-block">
-              {/* Category Header */}
               <div className="flex items-center gap-3 mb-5 pb-3 border-b border-amber-500/20">
                 <span className="text-xs font-mono font-bold text-amber-400 tracking-widest">
                   {category.number} //
@@ -313,7 +315,6 @@ export default function SkillsSection() {
                 </span>
               </div>
 
-              {/* Responsive Cards Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
                 {category.skills.map((skill) => {
                   const Icon = skill.icon;
@@ -322,11 +323,8 @@ export default function SkillsSection() {
                       key={skill.name}
                       className="group relative p-4 rounded-2xl bg-[#08080a] hover:bg-[#0e0e14] border border-amber-500/20 hover:border-amber-400/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(245,158,11,0.15)] flex flex-col justify-between overflow-hidden cursor-default select-none"
                     >
-                      {/* Ambient Corner Glow on Hover */}
-                      <div className="absolute -bottom-8 -right-8 w-20 h-20 bg-amber-400/10 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
                       <div className="flex items-center justify-between mb-4">
-                        <div className="w-10 h-10 rounded-xl bg-black/60 border border-amber-500/20 group-hover:border-amber-400/50 flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-inner">
+                        <div className="w-10 h-10 rounded-xl bg-black/60 border border-amber-500/20 group-hover:border-amber-400/50 flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-inner text-amber-400">
                           <Icon className="w-5 h-5 transition-transform duration-300" />
                         </div>
                         <span className="w-1.5 h-1.5 rounded-full bg-amber-500/30 group-hover:bg-amber-400 transition-colors" />

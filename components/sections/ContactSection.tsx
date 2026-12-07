@@ -9,7 +9,6 @@ import {
   Copy,
   Check,
   Send,
-  Sparkles,
   MapPin,
   Calendar,
   MessageSquare,
@@ -45,7 +44,8 @@ export default function ContactSection() {
   const [sent, setSent] = useState(false);
 
   const email = 'mohamed.web.contactme@gmail.com';
-  const phone = '01013026172';
+  const phone = '01121702436';
+  const whatsapp = '01013026172';
 
   const copyEmail = () => {
     navigator.clipboard.writeText(email);
@@ -160,14 +160,14 @@ export default function ContactSection() {
                   </button>
                 </div>
 
-                {/* Phone Pill */}
+                {/* Phone Pill (Call) */}
                 <div className="p-4 rounded-2xl bg-[#080808] border border-amber-500/25 flex items-center justify-between gap-3 group hover:border-amber-400/60 transition-colors shadow-lg">
                   <div className="flex items-center gap-3">
                     <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-amber-400 shrink-0">
                       <Phone className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-mono text-zinc-400 block uppercase">PHONE / WHATSAPP</span>
+                      <span className="text-[10px] font-mono text-zinc-400 block uppercase">DIRECT CALL</span>
                       <a
                         href={`tel:${phone}`}
                         className="text-xs sm:text-sm font-mono text-white group-hover:text-amber-300 transition-colors"
@@ -185,6 +185,35 @@ export default function ContactSection() {
                   </button>
                 </div>
 
+                {/* WhatsApp Pill */}
+                <div className="p-4 rounded-2xl bg-[#080808] border border-amber-500/25 flex items-center justify-between gap-3 group hover:border-amber-400/60 transition-colors shadow-lg">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-amber-400 shrink-0">
+                      <MessageSquare className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-mono text-zinc-400 block uppercase">WHATSAPP</span>
+                      <a
+                        href={`https://wa.me/2${whatsapp}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs sm:text-sm font-mono text-white group-hover:text-amber-300 transition-colors"
+                      >
+                        {whatsapp}
+                      </a>
+                    </div>
+                  </div>
+                  <a
+                    href={`https://wa.me/2${whatsapp}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="Chat on WhatsApp"
+                    className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-amber-300 transition-colors shrink-0"
+                  >
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                </div>
+
                 {/* Location Pill */}
                 <div className="p-4 rounded-2xl bg-[#080808] border border-amber-500/25 flex items-center gap-3 shadow-lg">
                   <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-amber-400 shrink-0">
@@ -200,7 +229,7 @@ export default function ContactSection() {
               {/* Social Channels */}
               <div className="flex items-center gap-3 pt-4">
                 <a
-                  href="https://github.com"
+                  href="https://github.com/2MohamedHssan"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono text-white hover:border-amber-400/50 transition-all"
@@ -209,7 +238,7 @@ export default function ContactSection() {
                   <span>GitHub</span>
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/med0-hassan/"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono text-white hover:border-amber-400/50 transition-all"
@@ -238,7 +267,7 @@ export default function ContactSection() {
 
               <h4 className="text-xl sm:text-2xl font-black text-white tracking-tight mb-2 flex items-center justify-between">
                 <span>SEND DIRECT MESSAGE</span>
-                <Sparkles className="w-5 h-5 text-amber-400" />
+                <Send className="w-5 h-5 text-amber-400" />
               </h4>
               <p className="text-xs font-mono text-zinc-400 mb-8">
                 Fill in the details below to dispatch your inquiry directly.
