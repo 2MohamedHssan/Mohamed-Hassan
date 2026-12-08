@@ -1,9 +1,17 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Terminal, Layers, Workflow, Smartphone, Globe } from 'lucide-react';
+import {
+  Terminal,
+  Layers,
+  Workflow,
+  Smartphone,
+  Globe,
+  Orbit,
+} from 'lucide-react';
+import SkillsWebGLCore, { RippleTrigger } from '@/components/ui/SkillsWebGLCore';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -173,14 +181,17 @@ function ZustandIcon({ className = 'w-6 h-6' }: { className?: string }) {
 
 // ==================== CLEAN DATA ARCHITECTURE ====================
 interface SkillItem {
+  id: string;
   name: string;
   role: string;
+  detail: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
 interface SkillCategory {
   number: string;
   title: string;
+  subtitle: string;
   skills: SkillItem[];
 }
 
@@ -188,54 +199,168 @@ const SKILL_CATEGORIES: SkillCategory[] = [
   {
     number: '01',
     title: 'Front-End & 3D Architecture',
+    subtitle: 'Interactive WebGL engines, spatial UI systems, and production SSR frameworks.',
     skills: [
-      { name: 'React', role: 'Concurrent UI & Hooks', icon: ReactIcon },
-      { name: 'Next.js', role: 'App Router & SSR', icon: NextIcon },
-      { name: 'React Native (Expo)', role: 'Cross-Platform Mobile', icon: Smartphone },
-      { name: 'TypeScript', role: 'Strict Type Safety', icon: TypeScriptIcon },
-      { name: 'JavaScript', role: 'ESNext & Async', icon: JavaScriptIcon },
-      { name: 'Three.js', role: '3D Scenes & WebGL', icon: ThreeJSIcon },
-      { name: 'GSAP', role: 'ScrollTrigger & Motion', icon: GSAPIcon },
-      { name: 'HTML5', role: 'Semantic Markup', icon: HTML5Icon },
-      { name: 'CSS3', role: 'Layouts & Keyframes', icon: CSS3Icon },
+      { id: 'react', name: 'React', role: 'Concurrent UI & Hooks', detail: 'Scalable component trees with custom hooks and concurrent rendering.', icon: ReactIcon },
+      { id: 'nextjs', name: 'Next.js', role: 'App Router & SSR', detail: 'Full-stack routing, SEO metadata, and fast production builds.', icon: NextIcon },
+      { id: 'react-native', name: 'React Native (Expo)', role: 'Cross-Platform Mobile', detail: 'Unified mobile applications sharing typed UI and API layers.', icon: Smartphone },
+      { id: 'typescript', name: 'TypeScript', role: 'Strict Type Safety', detail: 'End-to-end typed contracts preventing runtime bugs across platforms.', icon: TypeScriptIcon },
+      { id: 'javascript', name: 'JavaScript', role: 'ESNext & Async', detail: 'High-frequency event loops and non-blocking async streams.', icon: JavaScriptIcon },
+      { id: 'threejs', name: 'Three.js', role: '3D Scenes & WebGL', detail: 'Real-time 3D real estate visualization, custom GLSL shaders & virtual tours.', icon: ThreeJSIcon },
+      { id: 'gsap', name: 'GSAP', role: 'ScrollTrigger & Motion', detail: 'Hardware-accelerated timelines synced directly to scroll & 3D cameras.', icon: GSAPIcon },
+      { id: 'html5', name: 'HTML5', role: 'Semantic Markup', detail: 'Accessible semantic hierarchies and WebGL canvas hosts.', icon: HTML5Icon },
+      { id: 'css3', name: 'CSS3', role: 'Layouts & Keyframes', detail: 'Smooth sticky compositions and GPU-composited animations.', icon: CSS3Icon },
     ],
   },
   {
     number: '02',
     title: 'UI Styling, State & APIs',
+    subtitle: 'Design systems, predictable global stores, and real-time data synchronization.',
     skills: [
-      { name: 'Tailwind CSS', role: 'Utility Design System', icon: TailwindIcon },
-      { name: 'SCSS', role: 'Modular Stylesheets', icon: SassIcon },
-      { name: 'Shadcn UI', role: 'Accessible Primitives', icon: Layers },
-      { name: 'Redux Toolkit', role: 'Global State Sync', icon: ReduxIcon },
-      { name: 'Zustand', role: 'Lightweight Store', icon: ZustandIcon },
-      { name: 'React Query', role: 'Server State Caching', icon: ReactIcon },
-      { name: 'Axios & REST APIs', role: 'Typed API Integration', icon: Globe },
+      { id: 'tailwind', name: 'Tailwind CSS', role: 'Utility Design System', detail: 'Token-consistent dark, gold, and responsive multi-breakpoint interfaces.', icon: TailwindIcon },
+      { id: 'scss', name: 'SCSS', role: 'Modular Stylesheets', detail: 'Structured styling architecture for complex enterprise dashboards.', icon: SassIcon },
+      { id: 'shadcn', name: 'Shadcn UI', role: 'Accessible Primitives', detail: 'Keyboard-first dialogs, drawers, and admin tables built cleanly.', icon: Layers },
+      { id: 'redux', name: 'Redux Toolkit', role: 'Global State Sync', detail: 'Deterministic multi-role admin permissions and enterprise data flows.', icon: ReduxIcon },
+      { id: 'zustand', name: 'Zustand', role: 'Lightweight Store', detail: 'Ultra-fast state synchronization between 3D viewports and React UI.', icon: ZustandIcon },
+      { id: 'react-query', name: 'React Query', role: 'Server State Caching', detail: 'Smart request deduplication, optimistic UI, and background syncing.', icon: ReactIcon },
+      { id: 'rest-apis', name: 'Axios & REST APIs', role: 'Typed API Integration', detail: 'Resilient interceptors, auth refresh, and structured data adapters.', icon: Globe },
     ],
   },
   {
     number: '03',
     title: 'Backend & Cloud Services',
+    subtitle: 'PostgreSQL cloud data layers and headless CMS content orchestration.',
     skills: [
-      { name: 'Supabase', role: 'PostgreSQL & Real-Time', icon: SupabaseIcon },
-      { name: 'Strapi CMS', role: 'Headless Content API', icon: StrapiIcon },
+      { id: 'supabase', name: 'Supabase', role: 'PostgreSQL & Real-Time', detail: 'Relational schemas, RLS security policies, auth, and live updates.', icon: SupabaseIcon },
+      { id: 'strapi', name: 'Strapi CMS', role: 'Headless Content API', detail: 'Structured collections, RBAC workflows, and automated document APIs.', icon: StrapiIcon },
     ],
   },
   {
     number: '04',
     title: 'Testing, CI/CD & Tooling',
+    subtitle: 'Automated quality assurance, monorepo tooling, and reliable release pipelines.',
     skills: [
-      { name: 'Jest', role: 'Unit & Snapshot Tests', icon: JestIcon },
-      { name: 'Playwright', role: 'Automated E2E Testing', icon: Terminal },
-      { name: 'Monorepo (Rush)', role: 'Scalable Workspace', icon: Workflow },
-      { name: 'Git', role: 'Version Control', icon: GitIcon },
-      { name: 'GitHub Actions', role: 'CI/CD Automation', icon: GitHubIcon },
+      { id: 'jest', name: 'Jest', role: 'Unit & Snapshot Tests', detail: 'Strict unit test assertions guarding state reducers and business logic.', icon: JestIcon },
+      { id: 'playwright', name: 'Playwright', role: 'Automated E2E Testing', detail: 'Full browser end-to-end flows verifying auth, dashboards, and forms.', icon: Terminal },
+      { id: 'monorepo', name: 'Monorepo (Rush)', role: 'Scalable Workspace', detail: 'Shared package workspaces across multi-app engineering teams.', icon: Workflow },
+      { id: 'git', name: 'Git', role: 'Version Control', detail: 'Clean commit graphs, isolated feature branching, and peer reviews.', icon: GitIcon },
+      { id: 'github-actions', name: 'GitHub Actions', role: 'CI/CD Automation', detail: 'Automated lint, typecheck, and build verification before merge.', icon: GitHubIcon },
     ],
   },
 ];
 
+// Tactile 3D-tilting skill monolith wired directly into the WebGL shader ripple surface
+function SkillMonolithCard({
+  skill,
+  isFocused,
+  onFocus,
+}: {
+  skill: SkillItem;
+  isFocused: boolean;
+  onFocus: (skillId: string, rect: DOMRect) => void;
+}) {
+  const cardRef = useRef<HTMLButtonElement | null>(null);
+  const Icon = skill.icon;
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.transform = `perspective(700px) rotateX(${(-py * 10).toFixed(2)}deg) rotateY(${(px * 12).toFixed(2)}deg) translateY(-3px)`;
+  };
+
+  const handleMouseEnter = () => {
+    const el = cardRef.current;
+    if (!el) return;
+    onFocus(skill.id, el.getBoundingClientRect());
+  };
+
+  const handleMouseLeave = () => {
+    const el = cardRef.current;
+    if (!el) return;
+    el.style.transform = '';
+  };
+
+  return (
+    <button
+      ref={cardRef}
+      type="button"
+      onMouseEnter={handleMouseEnter}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      onClick={handleMouseEnter}
+      className={`text-left group relative p-4 sm:p-5 rounded-2xl border transition-[border-color,background-color,box-shadow] duration-200 flex items-center gap-4 overflow-hidden cursor-pointer will-change-transform ${
+        isFocused
+          ? 'bg-[#0e0e13]/95 border-amber-400 shadow-[0_14px_34px_rgba(0,0,0,0.9),0_0_24px_rgba(245,158,11,0.2)]'
+          : 'bg-[#07070a]/82 border-amber-500/20 hover:border-amber-400/70 hover:bg-[#0b0b10]/90'
+      }`}
+    >
+      {/* Top metallic light catch edge */}
+      <span
+        className={`absolute top-0 inset-x-4 h-px bg-linear-to-r from-transparent via-amber-300 to-transparent transition-opacity duration-200 pointer-events-none ${
+          isFocused ? 'opacity-90' : 'opacity-0 group-hover:opacity-65'
+        }`}
+      />
+
+      <div
+        className={`w-11 h-11 rounded-xl bg-black/85 border flex items-center justify-center shrink-0 transition-transform duration-200 ${
+          isFocused
+            ? 'border-amber-400/80 scale-105'
+            : 'border-amber-500/25 group-hover:border-amber-400/55 group-hover:scale-105'
+        }`}
+      >
+        <Icon className="w-6 h-6" />
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <h4
+          className={`text-sm sm:text-base font-bold tracking-tight truncate transition-colors ${
+            isFocused ? 'text-amber-300' : 'text-white group-hover:text-amber-200'
+          }`}
+        >
+          {skill.name}
+        </h4>
+        <p className="text-[11px] font-mono text-zinc-400 truncate mt-0.5">
+          {skill.role}
+        </p>
+      </div>
+    </button>
+  );
+}
+
 export default function SkillsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const [focusedSkillId, setFocusedSkillId] = useState<string>('threejs');
+  const [rippleTrigger, setRippleTrigger] = useState<RippleTrigger | null>(null);
+
+  const flatSkills = useMemo(
+    () =>
+      SKILL_CATEGORIES.flatMap((cat) =>
+        cat.skills.map((skill) => ({
+          ...skill,
+          categoryNumber: cat.number,
+          categoryTitle: cat.title,
+        }))
+      ),
+    []
+  );
+
+  const focusedSkill = useMemo(
+    () => flatSkills.find((s) => s.id === focusedSkillId) || flatSkills[0],
+    [flatSkills, focusedSkillId]
+  );
+
+  const handleSkillFocus = useCallback((skillId: string, rect: DOMRect) => {
+    setFocusedSkillId(skillId);
+    const sec = sectionRef.current;
+    if (!sec) return;
+    const secRect = sec.getBoundingClientRect();
+    const nx = Math.max(0.05, Math.min(0.95, (rect.left + rect.width * 0.5 - secRect.left) / Math.max(secRect.width, 1)));
+    const ny = Math.max(0.05, Math.min(0.95, (rect.top + rect.height * 0.5 - secRect.top) / Math.max(secRect.height, 1)));
+    setRippleTrigger({ id: Date.now() + Math.random(), nx, ny });
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -243,17 +368,17 @@ export default function SkillsSection() {
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        '.skill-category-block',
-        { y: 30, opacity: 0 },
+        '.skill-chapter-row',
+        { y: 28, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          stagger: 0.12,
+          stagger: 0.1,
           duration: 0.7,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 80%',
+            start: 'top 78%',
             refreshPriority: 5,
             once: true,
           },
@@ -264,85 +389,113 @@ export default function SkillsSection() {
     return () => ctx.revert();
   }, []);
 
+  const FocusedIcon = focusedSkill.icon;
+
   return (
     <section
       id="skills"
       ref={sectionRef}
-      className="relative z-20 isolate w-full min-h-screen bg-[#000000] text-white py-24 md:py-32 px-6 md:px-14 lg:px-20 overflow-hidden select-none border-t border-amber-500/35 shadow-[0_-40px_100px_rgba(0,0,0,0.98)]"
+      className="relative z-20 isolate w-full min-h-screen bg-[#000000] text-white py-24 md:py-32 px-5 sm:px-8 md:px-14 lg:px-20 overflow-x-clip select-none border-t border-amber-500/35 shadow-[0_-40px_100px_rgba(0,0,0,0.98)]"
     >
       {/* Glowing Golden Horizon Top Edge rising over Fixed About Me */}
-      <div className="absolute top-0 inset-x-0 h-[1.5px] bg-linear-to-r from-transparent via-amber-400 to-transparent shadow-[0_0_24px_#f59e0b] pointer-events-none" />
-      {/* Subtle Ambient Gold Radial Lighting (Zero CSS blur) */}
+      <div className="absolute top-0 inset-x-0 h-[1.5px] bg-linear-to-r from-transparent via-amber-400 to-transparent shadow-[0_0_24px_#f59e0b] pointer-events-none z-20" />
+
+      {/* Full-Bleed Atmospheric Three.js GLSL Wave Terrain & Sculpted Gold Knot */}
+      <SkillsWebGLCore
+        sectionRef={sectionRef}
+        rippleTrigger={rippleTrigger}
+        activeSkillKey={focusedSkill.id}
+      />
+
+      {/* Subtle Ambient Contrast Vignette over WebGL Edges (Zero CSS blur) */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none z-1"
         style={{
           background:
-            'radial-gradient(ellipse 60% 35% at 50% 25%, rgba(245,158,11,0.08) 0%, transparent 70%)',
+            'radial-gradient(ellipse 75% 55% at 50% 45%, transparent 20%, rgba(0,0,0,0.72) 100%)',
         }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto w-full">
-        {/* ================= SECTION HEADER ================= */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-xs tracking-[0.2em] uppercase mb-4 shadow-[0_0_20px_rgba(245,158,11,0.15)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-            <span>02 // TECHNICAL ARSENAL</span>
+        {/* ================= EDITORIAL HEADER & LIVE SHADER READOUT ================= */}
+        <div className="skill-chapter-row flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 pb-8 border-b border-amber-500/20">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-xs tracking-[0.2em] uppercase mb-4 shadow-[0_0_20px_rgba(245,158,11,0.15)]">
+              <Orbit className="w-3.5 h-3.5 text-amber-400" />
+              <span>02 // TECHNICAL ARSENAL</span>
+            </div>
+
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-none text-white">
+              SKILLS &amp;{' '}
+              <span className="bg-linear-to-r from-amber-200 via-amber-400 to-amber-500 bg-clip-text text-transparent">
+                EXPERTISE
+              </span>
+            </h2>
+
+            <p className="text-xs sm:text-sm text-zinc-400 font-light mt-3 max-w-xl leading-relaxed">
+              Move across any stack module to send real-time GLSL waves through the Three.js terrain and inspect its role in production systems.
+            </p>
           </div>
 
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight text-white">
-            SKILLS &amp;{' '}
-            <span className="bg-linear-to-r from-amber-200 via-amber-400 to-amber-500 bg-clip-text text-transparent">
-              EXPERTISE
-            </span>
-          </h2>
-
-          <p className="text-xs sm:text-sm text-zinc-400 font-light mt-3 leading-relaxed">
-            Core technologies and modern tools I leverage to engineer responsive, high-performance web and 3D applications.
-          </p>
+          {/* Live Telemetry Inspector Pill (Reacts instantly to hovered skill) */}
+          <div className="w-full lg:max-w-md rounded-2xl bg-[#07070a]/90 border border-amber-400/40 p-4 flex items-center gap-3.5 shadow-[0_14px_40px_rgba(0,0,0,0.85)]">
+            <div className="w-11 h-11 rounded-xl bg-black border border-amber-400/60 flex items-center justify-center shrink-0">
+              <FocusedIcon className="w-6 h-6" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono text-amber-400 tracking-wider uppercase">
+                  {focusedSkill.categoryNumber} // ACTIVE FOCUS
+                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+              </div>
+              <div className="text-sm sm:text-base font-black text-white truncate">
+                {focusedSkill.name}
+              </div>
+              <p className="text-[11px] text-zinc-400 font-light leading-snug line-clamp-2">
+                {focusedSkill.detail}
+              </p>
+            </div>
+          </div>
         </div>
 
-        {/* ================= 4 CLEAN CATEGORIES ================= */}
-        <div className="space-y-12">
+        {/* ================= 4 EDITORIAL CHAPTER INDEX STRIPS ================= */}
+        <div className="divide-y divide-amber-500/15">
           {SKILL_CATEGORIES.map((category) => (
-            <div key={category.number} className="skill-category-block">
-              <div className="flex items-center gap-3 mb-5 pb-3 border-b border-amber-500/20">
-                <span className="text-xs font-mono font-bold text-amber-400 tracking-widest">
-                  {category.number} //
-                </span>
-                <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+            <div
+              key={category.number}
+              className="skill-chapter-row py-10 first:pt-2 last:pb-2 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
+            >
+              {/* LEFT CHAPTER INDEX */}
+              <div className="lg:col-span-4 lg:sticky lg:top-28">
+                <div className="flex items-baseline gap-3 mb-2">
+                  <span className="font-mono text-4xl sm:text-5xl font-black text-amber-400/85 tracking-tighter leading-none">
+                    {category.number}
+                  </span>
+                  <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-widest border border-white/10 bg-[#08080a]/80 px-2.5 py-0.5 rounded-full">
+                    {category.skills.length} Technologies
+                  </span>
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
                   {category.title}
                 </h3>
-                <span className="text-[11px] font-mono text-zinc-400 ml-auto bg-white/4 border border-white/10 px-2.5 py-0.5 rounded-full">
-                  {category.skills.length} Techs
-                </span>
+
+                <p className="text-xs sm:text-sm text-zinc-400 font-light mt-2 leading-relaxed max-w-sm">
+                  {category.subtitle}
+                </p>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
-                {category.skills.map((skill) => {
-                  const Icon = skill.icon;
-                  return (
-                    <div
-                      key={skill.name}
-                      className="group relative p-4 rounded-2xl bg-[#08080a] hover:bg-[#0e0e14] border border-amber-500/20 hover:border-amber-400/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(245,158,11,0.15)] flex flex-col justify-between overflow-hidden cursor-default select-none"
-                    >
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="w-10 h-10 rounded-xl bg-black/60 border border-amber-500/20 group-hover:border-amber-400/50 flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-inner text-amber-400">
-                          <Icon className="w-5 h-5 transition-transform duration-300" />
-                        </div>
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500/30 group-hover:bg-amber-400 transition-colors" />
-                      </div>
-
-                      <div>
-                        <h4 className="text-sm sm:text-base font-bold text-white tracking-tight group-hover:text-amber-300 transition-colors">
-                          {skill.name}
-                        </h4>
-                        <p className="text-[11px] font-mono text-zinc-400 mt-0.5 truncate">
-                          {skill.role}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
+              {/* RIGHT 3D-TILTING MONOLITH TILES */}
+              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+                {category.skills.map((skill) => (
+                  <SkillMonolithCard
+                    key={skill.id}
+                    skill={skill}
+                    isFocused={focusedSkill.id === skill.id}
+                    onFocus={handleSkillFocus}
+                  />
+                ))}
               </div>
             </div>
           ))}
