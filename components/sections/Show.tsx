@@ -83,7 +83,7 @@ export default function ShowcaseSection() {
 
         <div ref={imageRef}
           className="relative w-150 h-150 overflow-hidden rounded-[40px] border border-white/10 backdrop-blur-xl">
-          <img  src="/mohamed.JPG" alt="" className="w-150 h-150" />
+          <img  src="/mohamed.webp" alt="" className="w-150 h-150" />
         </div>
         <div>mohamed</div>
       </div>

@@ -142,7 +142,6 @@ export default function SkillsWebGLCore({
   activeSkillKey,
 }: SkillsWebGLCoreProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const rippleAgeRef = useRef(8.0);
   const rippleCenterRef = useRef(new THREE.Vector2(0.5, 0.5));
@@ -161,18 +160,29 @@ export default function SkillsWebGLCore({
 
   useEffect(() => {
     const host = hostRef.current;
-    const canvas = canvasRef.current;
-    if (!host || !canvas) return;
+    if (!host) return;
+
+    // Create a fresh canvas per effect mount so React StrictMode double-mount never reuses a disposed WebGL context
+    const canvas = document.createElement('canvas');
+    canvas.className = 'w-full h-full block';
+    host.appendChild(canvas);
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      if (canvas.parentNode === host) host.removeChild(canvas);
+      return;
+    }
 
     const width = Math.max(host.clientWidth, 320);
     const height = Math.max(host.clientHeight, 320);
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance',
-    });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
     renderer.setClearColor(0x000000, 0);
@@ -343,12 +353,11 @@ export default function SkillsWebGLCore({
       dustGeo.dispose();
       dustMat.dispose();
       renderer.dispose();
+      if (canvas.parentNode === host) {
+        host.removeChild(canvas);
+      }
     };
   }, [sectionRef]);
 
-  return (
-    <div ref={hostRef} className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-      <canvas ref={canvasRef} className="w-full h-full block" />
-    </div>
-  );
+  return <div ref={hostRef} className="absolute inset-0 pointer-events-none z-0 overflow-hidden" />;
 }

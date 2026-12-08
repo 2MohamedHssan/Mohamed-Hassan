@@ -811,7 +811,7 @@ export default function HeroCinematic() {
 
                 <div ref={portraitInnerMaskRef} className="relative w-full h-full rounded-xl overflow-hidden bg-[#050505]">
                   <Image
-                    src="/mohamed.JPG"
+                    src="/mohamed.webp"
                     alt="Mohamed Hassan"
                     fill
                     sizes="(max-width: 768px) 220px, 310px"

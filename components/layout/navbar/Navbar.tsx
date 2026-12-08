@@ -66,7 +66,7 @@ function Navbar() {
         <div className='w-14 h-12 md:w-20 md:h-14 relative '>
           <Image
             loading="eager" 
-            src={`/logo.png`}
+            src="/logo.webp"
             alt='logo' 
             fill
             sizes="80px"

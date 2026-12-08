@@ -13,12 +13,12 @@ export default function Certifications() {
   const sliderRef = useRef<HTMLDivElement | null>(null);
 
   const images = [
-    { title: 'Full-Stack MERN Stack Engineering', subtitle: 'Advanced Architecture & APIs', url: '/mohamedFullstak.png' },
-    { title: 'IT & Infrastructure Systems', subtitle: 'Hardware, Networks & Security', url: '/IT.jpg' },
-    { title: 'Advanced Visual Design & Photoshop', subtitle: 'UI/UX Visual Composition & Assets', url: '/photoshop.jpg' },
-    { title: 'Web Standards & Modern Frontend', subtitle: 'Responsive Engineering & Semantic Web', url: '/web.jpg' },
-    { title: 'React Design Patterns & Architecture', subtitle: 'Scalable Component Architecture', url: '/React_Design_patterns.png' },
-    { title: 'React Essential Training & State Flow', subtitle: 'Hooks, Lifecycle & Performance', url: '/React Essential Training.png' },
+    { title: 'Full-Stack MERN Stack Engineering', subtitle: 'Advanced Architecture & APIs', url: '/mohamedFullstak.webp' },
+    { title: 'IT & Infrastructure Systems', subtitle: 'Hardware, Networks & Security', url: '/IT.webp' },
+    { title: 'Advanced Visual Design & Photoshop', subtitle: 'UI/UX Visual Composition & Assets', url: '/photoshop.webp' },
+    { title: 'Web Standards & Modern Frontend', subtitle: 'Responsive Engineering & Semantic Web', url: '/web.webp' },
+    { title: 'React Design Patterns & Architecture', subtitle: 'Scalable Component Architecture', url: '/React_Design_patterns.webp' },
+    { title: 'React Essential Training & State Flow', subtitle: 'Hooks, Lifecycle & Performance', url: '/React Essential Training.webp' },
   ];
 
   useEffect(() => {

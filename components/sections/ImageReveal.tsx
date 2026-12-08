@@ -42,7 +42,7 @@ export default function ScrollHero() {
       <div className="absolute inset-0 flex items-center justify-center">
         <img
           ref={img}
-          src="/mohamed.JPG"
+          src="/mohamed.webp"
           className="w-75 h-112.5 object-cover rounded-3xl"
         />
       </div>

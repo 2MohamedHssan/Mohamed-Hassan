@@ -31,7 +31,7 @@ const EXPERIENCES: ExperienceItem[] = [
   {
     number: '01',
     company: 'KV Studio',
-    logo: '/kv.png',
+    logo: '/kv.webp',
     isDarkLogo: true,
     role: 'Front-End Developer',
     period: 'August 2026 – Present',
@@ -49,7 +49,7 @@ const EXPERIENCES: ExperienceItem[] = [
   {
     number: '02',
     company: 'Uni & Do',
-    logo: '/uni&do.jpg',
+    logo: '/uni&do.webp',
     role: 'Front-End Developer',
     period: 'July 2025 – November 2026',
     location: 'Remote',
@@ -66,7 +66,7 @@ const EXPERIENCES: ExperienceItem[] = [
   {
     number: '03',
     company: 'Tech-Yard Hub',
-    logo: '/techyardhub.jpg',
+    logo: '/techyardhub.webp',
     role: 'Front-End Developer',
     period: 'February 2025 – July 2025',
     location: 'On-site',
@@ -82,7 +82,7 @@ const EXPERIENCES: ExperienceItem[] = [
   {
     number: '04',
     company: 'Ideas & Concepts',
-    logo: '/ideas&concepts.jpg',
+    logo: '/ideas&concepts.webp',
     role: 'Full-Stack Intern (Node.js & React)',
     period: 'January 2025 – May 2025',
     location: 'Internship',
@@ -98,7 +98,7 @@ const EXPERIENCES: ExperienceItem[] = [
   {
     number: '05',
     company: 'NCPC',
-    logo: '/ncpc.png',
+    logo: '/ncpc.webp',
     role: 'IT Support',
     period: 'September 2023 – September 2024',
     location: 'On-site',

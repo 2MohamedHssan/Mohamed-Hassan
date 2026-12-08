@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 relative">
             <Image
-              src="/logo.png"
+              src="/logo.webp"
               alt="Mohamed Hassan Logo"
               fill
               sizes="40px"
