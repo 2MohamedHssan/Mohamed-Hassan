@@ -26,6 +26,10 @@ export default function Certifications() {
     const slider = sliderRef.current;
     if (!section || !slider) return;
 
+    const refreshLayout = () => ScrollTrigger.refresh();
+    const timer = setTimeout(refreshLayout, 180);
+    window.addEventListener('load', refreshLayout);
+
     const ctx = gsap.context(() => {
       gsap.to(slider, {
         x: () => -(slider.scrollWidth - window.innerWidth),
@@ -34,27 +38,20 @@ export default function Certifications() {
           trigger: section,
           start: 'top top',
           end: () => `+=${Math.max(slider.scrollWidth - window.innerWidth, 1200)}`,
-          scrub: 1,
+          scrub: 0.2,
           pin: true,
           pinSpacing: true,
           anticipatePin: 1,
+          fastScrollEnd: true,
           refreshPriority: 1,
           invalidateOnRefresh: true,
         },
       });
-
-      // Synchronize measurements after layout & images stabilize
-      const refreshLayout = () => ScrollTrigger.refresh();
-      const timer = setTimeout(refreshLayout, 180);
-      window.addEventListener('load', refreshLayout);
-
-      return () => {
-        clearTimeout(timer);
-        window.removeEventListener('load', refreshLayout);
-      };
     }, section);
 
     return () => {
+      clearTimeout(timer);
+      window.removeEventListener('load', refreshLayout);
       ctx.revert();
     };
   }, []);
@@ -80,7 +77,7 @@ export default function Certifications() {
       </div>
 
       {/* Top-Right Indicator */}
-      <div className="absolute top-8 right-6 md:right-14 z-20 pointer-events-none hidden sm:flex items-center gap-2 text-xs font-mono text-amber-300/80 bg-black/60 px-3.5 py-1.5 rounded-full border border-amber-500/20 backdrop-blur-md">
+      <div className="absolute top-8 right-6 md:right-14 z-20 pointer-events-none hidden sm:flex items-center gap-2 text-xs font-mono text-amber-300/80 bg-[#09090b]/95 px-3.5 py-1.5 rounded-full border border-amber-500/20">
         <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
         <span>SCROLL HORIZONTALLY TO EXPLORE</span>
       </div>
@@ -88,14 +85,14 @@ export default function Certifications() {
       {/* Horizontal Slider Track */}
       <div
         ref={sliderRef}
-        className="flex h-full w-max items-center"
+        className="flex h-full w-max items-center will-change-transform"
       >
         {images.map(({ title, subtitle, url }, idx) => (
           <div
             key={url}
             className="certificate-card relative w-[85vw] sm:w-[75vw] lg:w-[65vw] max-w-[900px] h-screen flex items-center justify-center shrink-0 px-4 md:px-10"
           >
-            <div className="relative w-full aspect-[16/10] max-h-[70vh] rounded-3xl p-3 bg-gradient-to-b from-amber-500/20 via-white/5 to-transparent border border-amber-500/30 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.9),0_0_30px_rgba(245,158,11,0.1)] group">
+            <div className="relative w-full aspect-[16/10] max-h-[70vh] rounded-3xl p-3 bg-[#09090c] border border-amber-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_24px_rgba(245,158,11,0.1)] group">
               {/* Inner Card Container */}
               <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#050505]">
                 <Image
@@ -114,7 +111,7 @@ export default function Certifications() {
 
                 {/* Number Badge */}
                 <div className="absolute top-4 left-4 pointer-events-none">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/85 backdrop-blur-md border border-amber-400/40 text-amber-300 font-mono text-[10px] tracking-widest">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/90 border border-amber-400/40 text-amber-300 font-mono text-[10px] tracking-widest">
                     <ShieldCheck className="w-3 h-3 text-amber-400" />
                     CERT_0{idx + 1}
                   </span>
@@ -122,7 +119,7 @@ export default function Certifications() {
 
                 {/* Caption Bar */}
                 <div className="absolute bottom-4 left-4 right-4 pointer-events-none">
-                  <div className="p-3 sm:p-4 rounded-xl bg-black/90 backdrop-blur-xl border border-amber-500/30 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                  <div className="p-3 sm:p-4 rounded-xl bg-[#070709]/95 border border-amber-500/30 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                     <div>
                       <h4 className="text-sm sm:text-base font-bold text-white tracking-tight">
                         {title}

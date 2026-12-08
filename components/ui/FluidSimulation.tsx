@@ -143,6 +143,9 @@ const FluidSimulation = forwardRef<FluidSimulationHandle, FluidSimulationProps>(
         const handleGlobalMouseMove = (e: MouseEvent) => {
           const c = canvasRef.current;
           if (!c || e.target === c) return; // Native event is already handled directly by canvas
+          if (c.parentElement?.style.visibility === 'hidden' || window.scrollY > window.innerHeight * 1.45) {
+            return;
+          }
           const rect = c.getBoundingClientRect();
           if (
             e.clientX >= rect.left &&
@@ -168,6 +171,9 @@ const FluidSimulation = forwardRef<FluidSimulationHandle, FluidSimulationProps>(
         const handleGlobalMouseDown = (e: MouseEvent) => {
           const c = canvasRef.current;
           if (!c || e.target === c) return; // Native event handled directly
+          if (c.parentElement?.style.visibility === 'hidden' || window.scrollY > window.innerHeight * 1.45) {
+            return;
+          }
           const rect = c.getBoundingClientRect();
           if (
             e.clientX >= rect.left &&
@@ -224,7 +230,7 @@ const FluidSimulation = forwardRef<FluidSimulationHandle, FluidSimulationProps>(
   return (
     <canvas
       ref={canvasRef}
-      className={`absolute inset-0 w-full h-full pointer-events-auto touch-none select-none ${className}`}
+      className={`absolute inset-0 w-full h-full pointer-events-auto touch-pan-y select-none ${className}`}
       style={{ display: 'block', width: '100%', height: '100%' }}
     />
   );

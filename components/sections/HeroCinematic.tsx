@@ -33,9 +33,9 @@ const MOLTEN_TEXT_STYLE: React.CSSProperties = {
 };
 
 export default function HeroCinematic() {
-  // Stage & Simulation Refs
-  const masterPinRef = useRef<HTMLDivElement | null>(null);
+  // Stage, Track & Simulation Refs
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const portalRunwayRef = useRef<HTMLDivElement | null>(null);
   const shakeWrapperRef = useRef<HTMLDivElement | null>(null);
   const fluidLayerRef = useRef<HTMLDivElement | null>(null);
   const fluidRef = useRef<FluidSimulationHandle | null>(null);
@@ -46,7 +46,6 @@ export default function HeroCinematic() {
   const hudStatusRef = useRef<HTMLDivElement | null>(null);
 
   // Title Refs (Inner = Intro Timeline, Outer Scroll Wrap = ScrollTrigger Timeline)
-  // Keeping them strictly separate guarantees MOHAMED HASSAN never disappears on reload/scroll
   const heroTitleRef = useRef<HTMLDivElement | null>(null);
   const scrollMohamedRef = useRef<HTMLSpanElement | null>(null);
   const scrollHassanRef = useRef<HTMLSpanElement | null>(null);
@@ -68,9 +67,15 @@ export default function HeroCinematic() {
   const ambientFlashRef = useRef<HTMLDivElement | null>(null);
   const sparksCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // About Stage Refs
+  // About Split-Aperture & Stage Refs
+  const aboutApertureLayerRef = useRef<HTMLDivElement | null>(null);
+  const apertureWorldRef = useRef<HTMLDivElement | null>(null);
+  const topLaserBladeRef = useRef<HTMLDivElement | null>(null);
+  const bottomLaserBladeRef = useRef<HTMLDivElement | null>(null);
   const aboutStageRef = useRef<HTMLDivElement | null>(null);
   const photoCardRef = useRef<HTMLDivElement | null>(null);
+  const portraitInnerMaskRef = useRef<HTMLDivElement | null>(null);
+  const portraitScanRef = useRef<HTMLDivElement | null>(null);
   const aboutTextRef = useRef<HTMLDivElement | null>(null);
 
   // Visibility & Scroll tracking
@@ -230,16 +235,24 @@ export default function HeroCinematic() {
 
     const tick = () => {
       animId = null;
-      if (!isVisibleRef.current || scrollProgressRef.current > 0.35) return;
+      if (!isVisibleRef.current) return;
 
       currentX += (mouseX - currentX) * 0.07;
       currentY += (mouseY - currentY) * 0.07;
 
-      if (heroTitleRef.current) {
+      const p = scrollProgressRef.current;
+
+      if (p < 0.32 && heroTitleRef.current) {
         gsap.set(heroTitleRef.current, {
           rotateY: currentX * 8,
           rotateX: -currentY * 6,
           transformPerspective: 1100,
+        });
+      } else if (p > 0.62 && window.scrollY < window.innerHeight * 2.15 && photoCardRef.current) {
+        gsap.set(photoCardRef.current, {
+          rotateY: currentX * 6,
+          rotateX: -currentY * 5,
+          transformPerspective: 1000,
         });
       }
 
@@ -249,7 +262,7 @@ export default function HeroCinematic() {
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (!isVisibleRef.current || scrollProgressRef.current > 0.35) return;
+      if (!isVisibleRef.current) return;
       const rect = viewport.getBoundingClientRect();
       mouseX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
       mouseY = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
@@ -274,12 +287,14 @@ export default function HeroCinematic() {
     };
   }, []);
 
-  // ==================== GSAP MASTER CHOREOGRAPHY ====================
+  // ==================== GSAP CINEMATIC CHOREOGRAPHY (ZERO PIN CLASH!) ====================
   useEffect(() => {
-    const master = masterPinRef.current;
-    if (!master) return;
+    const viewport = viewportRef.current;
+    const runway = portalRunwayRef.current;
+    if (!viewport || !runway) return;
 
     const isReloadedScrolled = window.scrollY > 40;
+    let handleAboutAnchorClick: ((e: MouseEvent) => void) | null = null;
 
     const ctx = gsap.context(() => {
       // 1. CINEMATIC FORGE COLLISION INTRO (Inner Elements Only)
@@ -388,156 +403,201 @@ export default function HeroCinematic() {
         }
       }
 
-      // 2. PINNED SCROLL CHOREOGRAPHY (Outer Scroll Wrappers Only — Zero Overlap!)
-      const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+      // 2. STICKY RUNWAY TIMELINE (NO GSAP PIN — Zero Pin-Spacer Conflicts!)
+      // Drives Hero -> Golden Split-Aperture -> Settled Fixed About Me
+      const apertureProxy = { open: 0 };
+      let seamSparkFired = false;
 
-      const getCenterOffset = () => {
-        if (!photoCardRef.current) return { x: 0, y: 0 };
-        const rect = photoCardRef.current.getBoundingClientRect();
-        return {
-          x: window.innerWidth / 2 - (rect.left + rect.width / 2),
-          y: window.innerHeight / 2 - (rect.top + rect.height / 2),
-        };
+      const applyApertureSplit = (open: number) => {
+        const clamped = Math.max(0, Math.min(1, open));
+        const insetPct = (1 - clamped) * 50;
+
+        if (aboutApertureLayerRef.current) {
+          aboutApertureLayerRef.current.style.visibility = clamped <= 0.005 ? 'hidden' : 'visible';
+          aboutApertureLayerRef.current.style.clipPath = `inset(${insetPct.toFixed(2)}% 0% ${insetPct.toFixed(2)}% 0%)`;
+          aboutApertureLayerRef.current.style.pointerEvents = clamped > 0.72 ? 'auto' : 'none';
+        }
+
+        if (aboutStageRef.current) {
+          aboutStageRef.current.style.pointerEvents = clamped > 0.72 ? 'auto' : 'none';
+        }
+
+        if (fluidLayerRef.current) {
+          fluidLayerRef.current.style.visibility = clamped > 0.96 ? 'hidden' : 'visible';
+        }
+
+        if (topLaserBladeRef.current && bottomLaserBladeRef.current) {
+          topLaserBladeRef.current.style.top = `${insetPct.toFixed(2)}%`;
+          bottomLaserBladeRef.current.style.top = `${(100 - insetPct).toFixed(2)}%`;
+        }
       };
+
+      applyApertureSplit(0);
 
       const scrubTl = gsap.timeline({
         scrollTrigger: {
-          trigger: master,
-          start: 'top top',
-          end: '+=190%',
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.75,
-          anticipatePin: 1,
+          trigger: runway,
+          start: 'top bottom',
+          end: 'bottom bottom',
+          scrub: 0.12,
           refreshPriority: 10,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             scrollProgressRef.current = self.progress;
-            if (aboutStageRef.current) {
-              aboutStageRef.current.style.pointerEvents = self.progress > 0.65 ? 'auto' : 'none';
+            if (self.progress > 0.25 && !seamSparkFired) {
+              seamSparkFired = true;
+              triggerSparks(85);
+              fluidRef.current?.burst(0.5, 0.5, 6);
+            } else if (self.progress < 0.08) {
+              seamSparkFired = false;
             }
           },
         },
       });
 
-      // Step A (0.00 -> 0.28): Hero Name & Subtitle split cleanly OFF screen BEFORE Photo appears
+      // Beat 1 (0.00 -> 0.28): Hero recedes gracefully in 3D depth
       scrubTl
-        .to(
-          scrollMohamedRef.current,
-          { xPercent: isDesktop ? -125 : -90, opacity: 0, duration: 0.28, ease: 'power2.inOut' },
-          0
-        )
-        .to(
-          scrollHassanRef.current,
-          { xPercent: isDesktop ? 125 : 90, opacity: 0, duration: 0.28, ease: 'power2.inOut' },
-          0
-        )
-        .to(
-          scrollSubtitleRef.current,
-          { opacity: 0, y: 14, duration: 0.16, ease: 'power1.out' },
-          0
-        )
-        .to(
-          scrollPromptRef.current,
-          { opacity: 0, y: 18, duration: 0.14, ease: 'power1.out' },
-          0
-        )
-        .to(
-          weldSeamRef.current,
-          { opacity: 0, duration: 0.18, ease: 'power1.out' },
-          0.06
-        );
+        .to(scrollSubtitleRef.current, { opacity: 0, y: 12, duration: 0.14, ease: 'power1.out' }, 0)
+        .to(scrollPromptRef.current, { opacity: 0, y: 16, duration: 0.12, ease: 'power1.out' }, 0)
+        .to(scrollMohamedRef.current, { xPercent: -35, scale: 0.88, opacity: 0, duration: 0.26, ease: 'power2.inOut' }, 0)
+        .to(scrollHassanRef.current, { xPercent: 35, scale: 0.88, opacity: 0, duration: 0.26, ease: 'power2.inOut' }, 0)
+        .to(weldSeamRef.current, { opacity: 0, duration: 0.16, ease: 'power1.out' }, 0.05);
 
-      // Step B (0.28 -> 0.56): Photo emerges cleanly in DEAD CENTER (zero overlap with Hero text)
-      scrubTl.fromTo(
-        photoCardRef.current,
+      // Beat 2 (0.12 -> 0.28): Golden Horizon Optical Seam ignites across center
+      if (topLaserBladeRef.current && bottomLaserBladeRef.current) {
+        scrubTl.fromTo(
+          [topLaserBladeRef.current, bottomLaserBladeRef.current],
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 1, duration: 0.16, ease: 'power3.out' },
+          0.12
+        );
+      }
+
+      // Beat 3 (0.28 -> 0.72): Dual Golden Blades split up & down, unveiling Fixed About Me
+      scrubTl.to(
+        apertureProxy,
         {
-          x: () => (isDesktop ? getCenterOffset().x : 0),
-          y: () => (isDesktop ? 0 : getCenterOffset().y),
-          scale: 0.72,
-          opacity: 0,
-        },
-        {
-          x: () => (isDesktop ? getCenterOffset().x : 0),
-          y: () => (isDesktop ? 0 : getCenterOffset().y),
-          scale: 1,
-          opacity: 1,
-          duration: 0.28,
-          ease: 'power2.out',
+          open: 1,
+          duration: 0.44,
+          ease: 'power2.inOut',
+          onUpdate: () => applyApertureSplit(apertureProxy.open),
         },
         0.28
       );
 
-      // Step C (0.58 -> 0.80): Photo glides smoothly from CENTER to its natural side
-      scrubTl.to(
-        photoCardRef.current,
-        { x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' },
-        0.58
-      );
+      if (topLaserBladeRef.current && bottomLaserBladeRef.current) {
+        scrubTl.to(
+          [topLaserBladeRef.current, bottomLaserBladeRef.current],
+          { opacity: 0.2, duration: 0.14, ease: 'power2.out' },
+          0.7
+        );
+      }
 
-      // Step D (0.64 -> 0.84): Clean About Me text emerges beside portrait
+      // Beat 4 (0.28 -> 0.78): About Chamber zooms & settles cleanly
+      if (apertureWorldRef.current) {
+        scrubTl.fromTo(apertureWorldRef.current, { scale: 1.07 }, { scale: 1, duration: 0.48, ease: 'power2.out' }, 0.28);
+      }
+
+      if (photoCardRef.current) {
+        scrubTl.fromTo(photoCardRef.current, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: 'power3.out' }, 0.34);
+      }
+
+      if (portraitInnerMaskRef.current) {
+        scrubTl.fromTo(
+          portraitInnerMaskRef.current,
+          { clipPath: 'inset(14% 0% 14% 0% round 12px)', scale: 1.12 },
+          { clipPath: 'inset(0% 0% 0% 0% round 12px)', scale: 1, duration: 0.42, ease: 'power3.out' },
+          0.34
+        );
+      }
+
+      if (aboutTextRef.current) {
+        scrubTl.fromTo(aboutTextRef.current, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: 'power3.out' }, 0.38);
+      }
+
       scrubTl.fromTo(
-        aboutTextRef.current,
-        {
-          x: isDesktop ? 36 : 0,
-          y: isDesktop ? 0 : 24,
-          opacity: 0,
-        },
-        {
-          x: 0,
-          y: 0,
-          opacity: 1,
-          duration: 0.24,
-          ease: 'power2.out',
-        },
-        0.64
+        '.about-cinematic-item',
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, stagger: 0.04, duration: 0.28, ease: 'power3.out' },
+        0.4
       );
 
-      // Step E (0.86 -> 1.04): Settled reading window before unpinning to SkillsSection
-      scrubTl.to({}, { duration: 0.18 }, 0.86);
+      if (portraitScanRef.current) {
+        scrubTl.fromTo(
+          portraitScanRef.current,
+          { yPercent: -10, opacity: 0.85 },
+          { yPercent: 1050, opacity: 0, duration: 0.22, ease: 'power2.inOut' },
+          0.66
+        );
+      }
 
-      // Snap intro complete if user reloaded while scrolled down so scrolling back up always shows full Hero
+      // Holding plateau so About Me is settled cleanly before Skills curtain reaches bottom edge
+      scrubTl.to({}, { duration: 0.22 }, 0.78);
+
+      // 3. WHEN SKILLS CURTAIN RISES OVER FIXED ABOUT ME:
+      // Tween aboutStageRef (separate element from apertureWorldRef!) so reverse scroll-up has ZERO scale conflict!
+      const skillsEl = document.getElementById('skills');
+      if (skillsEl && aboutStageRef.current) {
+        gsap.fromTo(
+          aboutStageRef.current,
+          { scale: 1, opacity: 1, y: 0 },
+          {
+            scale: 0.94,
+            opacity: 0.28,
+            y: -24,
+            ease: 'none',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: skillsEl,
+              start: 'top bottom',
+              end: 'top top',
+              scrub: 0.12,
+              refreshPriority: 9,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      }
+
       if (isReloadedScrolled) {
         introTl.progress(1);
         ScrollTrigger.refresh();
       }
 
-      // Smooth anchor click handler for #about links
-      const handleAboutAnchorClick = (e: MouseEvent) => {
+      // Smooth anchor click handler for #about links (jumps right to settled About Me)
+      handleAboutAnchorClick = (e: MouseEvent) => {
         const target = e.target as HTMLElement | null;
         if (!target?.closest('a[href="#about"]')) return;
         const st = scrubTl.scrollTrigger;
         if (st) {
           e.preventDefault();
-          const destinationY = st.start + (st.end - st.start) * 0.88;
+          const destinationY = st.start + (st.end - st.start) * 0.92;
           window.scrollTo({ top: destinationY, behavior: 'smooth' });
         }
       };
 
       document.addEventListener('click', handleAboutAnchorClick);
-      return () => document.removeEventListener('click', handleAboutAnchorClick);
-    }, master);
+    }, viewport);
 
-    return () => ctx.revert();
+    return () => {
+      if (handleAboutAnchorClick) {
+        document.removeEventListener('click', handleAboutAnchorClick);
+      }
+      ctx.revert();
+    };
   }, [triggerSparks]);
 
   return (
-    <div
-      ref={masterPinRef}
-      className="relative z-10 w-full bg-[#000000] text-white overflow-hidden select-none isolate"
-    >
-      {/* Fallback Anchor for #about */}
-      <div id="about" className="absolute top-[60%] pointer-events-none" />
-
-      {/* Pinned Screen Viewport */}
+    <>
+      {/* STICKY STAGE VIEWPORT: Stays fixed at top: 0 while Hero transitions to About Me, AND stays fixed while Skills slides UP over it! */}
       <div
         ref={viewportRef}
-        className="relative w-full h-screen overflow-hidden flex items-center justify-center cursor-default"
+        className="sticky top-0 z-10 w-full h-screen bg-[#000000] text-white overflow-hidden flex items-center justify-center cursor-default select-none isolate"
       >
         {/* Black Opening Shutter Curtain */}
         <div ref={curtainRef} className="absolute inset-0 z-50 bg-[#000000] pointer-events-none" />
 
-        {/* Tech Calibration HUD (Positioned safely below Sticky Navbar) */}
+        {/* Tech Calibration HUD */}
         <div
           ref={hudStatusRef}
           className="absolute top-24 left-1/2 -translate-x-1/2 z-55 pointer-events-none opacity-0 flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/85 border border-amber-500/30 text-[10px] font-mono text-amber-300 tracking-[0.25em] uppercase shadow-[0_0_25px_rgba(245,158,11,0.25)]"
@@ -551,7 +611,7 @@ export default function HeroCinematic() {
           ref={laserBeamRef}
           className="absolute left-0 right-0 top-1/2 -translate-y-1/2 z-45 pointer-events-none flex items-center justify-center opacity-0 scale-x-0"
         >
-          <div className="w-full h-[2px] bg-gradient-to-r from-transparent via-amber-300 to-transparent shadow-[0_0_20px_#f59e0b,0_0_40px_#ffffff]" />
+          <div className="w-full h-0.5 bg-linear-to-r from-transparent via-amber-300 to-transparent shadow-[0_0_20px_#f59e0b,0_0_40px_#ffffff]" />
           <div className="absolute w-3 h-3 rounded-full bg-white shadow-[0_0_25px_#f59e0b,0_0_10px_#ffffff]" />
         </div>
 
@@ -578,7 +638,7 @@ export default function HeroCinematic() {
         {/* Deep Vignette */}
         <div className="absolute inset-0 z-1 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.5)_60%,rgba(0,0,0,0.96)_100%)]" />
 
-        {/* Gold Ambient Backlight (Pure radial gradient, zero CSS blur filter) */}
+        {/* Gold Ambient Backlight */}
         <div
           className="absolute inset-0 z-1 pointer-events-none"
           style={{
@@ -590,7 +650,7 @@ export default function HeroCinematic() {
         {/* Ambient Room Flash */}
         <div
           ref={ambientFlashRef}
-          className="absolute inset-0 z-15 bg-gradient-to-r from-amber-200/20 via-white/30 to-amber-200/20 pointer-events-none mix-blend-screen opacity-0"
+          className="absolute inset-0 z-15 bg-linear-to-r from-amber-200/20 via-white/30 to-amber-200/20 pointer-events-none mix-blend-screen opacity-0"
         />
 
         {/* Anamorphic Horizontal Lens Flare Beam */}
@@ -598,10 +658,10 @@ export default function HeroCinematic() {
           ref={flareRef}
           className="absolute left-0 right-0 top-1/2 -translate-y-1/2 z-35 pointer-events-none flex items-center justify-center opacity-0 scale-x-0"
         >
-          <div className="w-full h-1 bg-gradient-to-r from-transparent via-amber-200 to-transparent shadow-[0_0_35px_#f59e0b]" />
+          <div className="w-full h-1 bg-linear-to-r from-transparent via-amber-200 to-transparent shadow-[0_0_35px_#f59e0b]" />
         </div>
 
-        {/* Welding Sparks Particle Canvas */}
+        {/* Welding Sparks Canvas */}
         <canvas ref={sparksCanvasRef} className="absolute inset-0 z-30 pointer-events-none w-full h-full" />
 
         {/* ============================================================== */}
@@ -618,7 +678,6 @@ export default function HeroCinematic() {
             style={{ perspective: '1200px', transformStyle: 'preserve-3d' }}
             className="relative px-4 text-center cursor-pointer pointer-events-auto"
           >
-            {/* Impact Arc Flash */}
             <div
               ref={seamFlashRef}
               style={{
@@ -627,8 +686,6 @@ export default function HeroCinematic() {
               }}
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full pointer-events-none opacity-0 mix-blend-screen z-40"
             />
-
-            {/* Expanding Shockwave Rings */}
             <div
               ref={shockwaveRef}
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full border-2 border-amber-300 pointer-events-none opacity-0 scale-50 z-40"
@@ -637,8 +694,6 @@ export default function HeroCinematic() {
               ref={shockwaveWhiteRef}
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full border-2 border-white pointer-events-none opacity-0 scale-50 z-40"
             />
-
-            {/* Vertical Welding Seam Bead */}
             <div
               ref={weldSeamRef}
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[3px] h-36 bg-gradient-to-b from-transparent via-amber-200 to-transparent shadow-[0_0_25px_#f59e0b] opacity-0 pointer-events-none z-35"
@@ -683,9 +738,8 @@ export default function HeroCinematic() {
                 </span>
               </span>
 
-              {/* Specular Chrome Glint Sweep */}
               <div ref={glintRef} className="absolute inset-0 pointer-events-none overflow-hidden mix-blend-screen opacity-70">
-                <div className="w-36 h-full bg-gradient-to-r from-transparent via-white/95 to-transparent skew-x-[-30deg]" />
+                <div className="w-36 h-full bg-linear-to-r from-transparent via-white/95 to-transparent skew-x-[-30deg]" />
               </div>
             </h1>
 
@@ -694,122 +748,203 @@ export default function HeroCinematic() {
                 <div className="text-xs sm:text-sm md:text-base font-mono font-bold tracking-[0.35em] uppercase text-zinc-300">
                   FRONT-END DEVELOPER
                 </div>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[10px] sm:text-xs font-mono tracking-widest uppercase shadow-[0_0_20px_rgba(245,158,11,0.15)]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  <span>3D ANIMATION &amp; THREE.JS SPECIALIST</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a
+            ref={scrollPromptRef}
+            href="#about"
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-65 hover:opacity-100 transition-opacity cursor-pointer pointer-events-auto"
+          >
+            <div className="w-5 h-8 rounded-full border border-amber-400/40 flex items-start justify-center p-1">
+              <div className="w-1 h-2 rounded-full bg-amber-400 animate-bounce" />
+            </div>
+            <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-amber-300">SCROLL</span>
+          </a>
+        </div>
+
+        {/* ============================================================== */}
+        {/* STAGE 2: WIDESCREEN SPLIT-APERTURE ABOUT ME CHAMBER            */}
+        {/* ============================================================== */}
+        <div
+          ref={aboutApertureLayerRef}
+          style={{ clipPath: 'inset(50% 0% 50% 0%)' }}
+          className="absolute inset-0 z-30 bg-[#000000] flex items-center justify-center pointer-events-none will-change-[clip-path]"
+        >
+          <div
+            className="absolute inset-0 opacity-[0.035] pointer-events-none"
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(245, 158, 11, 0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 158, 11, 0.28) 1px, transparent 1px)',
+              backgroundSize: '48px 48px',
+            }}
+          />
+
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(circle at 28% 50%, rgba(245,158,11,0.11) 0%, transparent 48%), radial-gradient(circle at 76% 45%, rgba(245,158,11,0.06) 0%, transparent 45%)',
+            }}
+          />
+
+          <div ref={apertureWorldRef} className="relative z-10 w-full flex items-center justify-center will-change-transform">
+            <div
+              ref={aboutStageRef}
+              className="relative w-full max-w-5xl px-5 sm:px-8 md:px-12 pt-20 lg:pt-12 pb-6 flex flex-col lg:flex-row items-center justify-center gap-5 sm:gap-8 lg:gap-14 pointer-events-none will-change-transform"
+            >
+              {/* PHOTO CARD WITH IRIS SHUTTER & SCANLINE */}
+              <div
+                ref={photoCardRef}
+                style={{ perspective: '1000px', transformStyle: 'preserve-3d' }}
+                className="relative w-[155px] sm:w-[215px] md:w-[260px] lg:w-[310px] aspect-[4/5] rounded-2xl p-2 bg-gradient-to-b from-amber-500/25 via-white/5 to-transparent border border-amber-500/40 shadow-[0_25px_60px_rgba(0,0,0,0.95)] opacity-0 shrink-0 pointer-events-auto group"
+              >
+                <span className="absolute -top-1.5 -left-1.5 text-amber-400 text-xs font-mono select-none">⌜</span>
+                <span className="absolute -top-1.5 -right-1.5 text-amber-400 text-xs font-mono select-none">⌝</span>
+                <span className="absolute -bottom-1.5 -left-1.5 text-amber-400 text-xs font-mono select-none">⌞</span>
+                <span className="absolute -bottom-1.5 -right-1.5 text-amber-400 text-xs font-mono select-none">⌟</span>
+
+                <div ref={portraitInnerMaskRef} className="relative w-full h-full rounded-xl overflow-hidden bg-[#050505]">
+                  <Image
+                    src="/mohamed.JPG"
+                    alt="Mohamed Hassan"
+                    fill
+                    sizes="(max-width: 768px) 220px, 310px"
+                    priority
+                    className="object-cover object-top contrast-105 group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+
+                  <div
+                    ref={portraitScanRef}
+                    className="absolute inset-x-0 top-0 h-10 pointer-events-none opacity-0"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, transparent 0%, rgba(245,158,11,0.55) 50%, #ffffff 52%, transparent 100%)',
+                    }}
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
+                </div>
+              </div>
+
+              {/* ABOUT CONTENT */}
+              <div
+                ref={aboutTextRef}
+                className="w-full max-w-[490px] flex flex-col justify-center text-center lg:text-left opacity-0 pointer-events-auto"
+              >
+                <div className="about-cinematic-item inline-flex items-center gap-2 self-center lg:self-start px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase mb-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  <span>01 // ABOUT ME</span>
+                </div>
+
+                <h2 className="about-cinematic-item text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-none">
+                  MOHAMED{' '}
+                  <span className="bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent">
+                    HASSAN
+                  </span>
+                </h2>
+
+                <p className="about-cinematic-item text-xs sm:text-sm font-mono text-amber-300 mt-1.5">
+                  Front-End Developer (React / Next.js / TypeScript)
+                </p>
+
+                <p className="about-cinematic-item text-xs sm:text-sm text-zinc-300 font-light leading-relaxed mt-3">
+                  Front-End Developer with nearly 2 years of experience building production-ready React and Next.js applications, including data-driven dashboards, interactive 3D real estate experiences, and AI-powered features.
+                </p>
+
+                <div className="about-cinematic-item flex flex-wrap justify-center lg:justify-start gap-2 mt-3.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-amber-500/20 text-[11px] font-mono text-zinc-300">
+                    <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
+                    B.Sc. Computer Science
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-amber-500/20 text-[11px] font-mono text-zinc-300">
+                    <MapPin className="w-3.5 h-3.5 text-amber-400" />
+                    Nearly 2 Yrs Exp • Worldwide
+                  </span>
+                </div>
+
+                <div className="about-cinematic-item flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mt-4 pt-4 border-t border-amber-500/20">
+                  <button
+                    onClick={copyEmail}
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-[11px] sm:text-xs font-mono text-amber-300 transition-colors cursor-pointer"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span className="truncate max-w-[165px] sm:max-w-none">{CONTACT.email}</span>
+                    {copiedEmail ? <Check className="w-3 h-3 text-amber-400" /> : <Copy className="w-3 h-3 text-zinc-400" />}
+                  </button>
+
+                  <a
+                    href={`tel:${CONTACT.phone}`}
+                    title="Call"
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] sm:text-xs font-mono text-white transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-amber-400" />
+                    <span>{CONTACT.phone}</span>
+                  </a>
+
+                  <a
+                    href={`https://wa.me/2${CONTACT.whatsapp}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="WhatsApp"
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-[11px] sm:text-xs font-mono text-amber-300 transition-colors"
+                  >
+                    <WhatsAppIcon className="w-3.5 h-3.5 text-amber-400" />
+                    <span>WhatsApp • {CONTACT.whatsapp}</span>
+                  </a>
+
+                  <a
+                    href={CONTACT.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="GitHub"
+                    className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-300 hover:text-white transition-colors"
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                  </a>
+
+                  <a
+                    href={CONTACT.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="LinkedIn"
+                    className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-300 hover:text-amber-400 transition-colors"
+                  >
+                    <LinkedinIcon className="w-4 h-4" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* ============================================================== */}
-        {/* STAGE 2: CLEAN ABOUT ME LAYER (ZERO OVERLAP)                   */}
-        {/* ============================================================== */}
+        {/* STAGE 3: DUAL SYNCHRONIZED GOLDEN APERTURE LASER BLADES */}
         <div
-          ref={aboutStageRef}
-          className="relative z-25 w-full max-w-5xl px-5 sm:px-8 md:px-12 pt-16 lg:pt-8 pb-6 flex flex-col lg:flex-row items-center justify-center gap-5 sm:gap-8 lg:gap-14 pointer-events-none"
+          ref={topLaserBladeRef}
+          style={{ top: '50%' }}
+          className="absolute left-0 right-0 -translate-y-1/2 z-45 pointer-events-none opacity-0 scale-x-0"
         >
-          {/* PHOTO CARD */}
-          <div
-            ref={photoCardRef}
-            className="w-[155px] sm:w-[215px] md:w-[260px] lg:w-[310px] aspect-[4/5] rounded-2xl p-2 bg-gradient-to-b from-amber-500/20 via-white/5 to-transparent border border-amber-500/40 shadow-[0_20px_50px_rgba(0,0,0,0.9)] opacity-0 shrink-0 pointer-events-auto"
-          >
-            <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#050505]">
-              <Image
-                src="/mohamed.JPG"
-                alt="Mohamed Hassan"
-                fill
-                sizes="(max-width: 768px) 220px, 310px"
-                priority
-                className="object-cover object-top"
-              />
-            </div>
-          </div>
+          <div className="w-full h-[2px] bg-gradient-to-r from-transparent via-amber-300 to-transparent shadow-[0_0_24px_#f59e0b,0_0_12px_#ffffff]" />
+        </div>
 
-          {/* ABOUT CONTENT */}
-          <div
-            ref={aboutTextRef}
-            className="w-full max-w-[480px] flex flex-col justify-center text-center lg:text-left opacity-0 pointer-events-auto"
-          >
-            <span className="text-[11px] sm:text-xs font-mono tracking-[0.2em] uppercase text-amber-400 mb-1.5">
-              01 // ABOUT ME
-            </span>
-
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-              MOHAMED HASSAN
-            </h2>
-
-            <p className="text-xs sm:text-sm font-mono text-amber-300 mt-1">
-              Front-End Developer (React / Next.js / TypeScript)
-            </p>
-
-            <p className="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed mt-3">
-              Front-End Developer with nearly 2 years of experience building production-ready React and Next.js applications, including data-driven dashboards, interactive 3D real estate experiences, and AI-powered features.
-            </p>
-
-            {/* Quick Credentials */}
-            <div className="flex flex-wrap justify-center lg:justify-start gap-2 mt-3.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-amber-500/20 text-[11px] font-mono text-zinc-300">
-                <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
-                B.Sc. Computer Science
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-amber-500/20 text-[11px] font-mono text-zinc-300">
-                <MapPin className="w-3.5 h-3.5 text-amber-400" />
-                Nearly 2 Yrs Exp • Worldwide
-              </span>
-            </div>
-
-            {/* Direct Contact Links */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mt-4 pt-4 border-t border-amber-500/20">
-              <button
-                onClick={copyEmail}
-                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-[11px] sm:text-xs font-mono text-amber-300 transition-colors cursor-pointer"
-              >
-                <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span className="truncate max-w-[165px] sm:max-w-none">{CONTACT.email}</span>
-                {copiedEmail ? <Check className="w-3 h-3 text-amber-400" /> : <Copy className="w-3 h-3 text-zinc-400" />}
-              </button>
-
-              <a
-                href={`tel:${CONTACT.phone}`}
-                title="Call"
-                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] sm:text-xs font-mono text-white transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-amber-400" />
-                <span>{CONTACT.phone}</span>
-              </a>
-
-              <a
-                href={`https://wa.me/2${CONTACT.whatsapp}`}
-                target="_blank"
-                rel="noreferrer"
-                title="WhatsApp"
-                className="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-[11px] sm:text-xs font-mono text-amber-300 transition-colors"
-              >
-                <WhatsAppIcon className="w-3.5 h-3.5 text-amber-400" />
-                <span>WhatsApp • {CONTACT.whatsapp}</span>
-              </a>
-
-              <a
-                href={CONTACT.github}
-                target="_blank"
-                rel="noreferrer"
-                title="GitHub"
-                className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-300 hover:text-white transition-colors"
-              >
-                <GithubIcon className="w-4 h-4" />
-              </a>
-
-              <a
-                href={CONTACT.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                title="LinkedIn"
-                className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-300 hover:text-amber-400 transition-colors"
-              >
-                <LinkedinIcon className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
+        <div
+          ref={bottomLaserBladeRef}
+          style={{ top: '50%' }}
+          className="absolute left-0 right-0 -translate-y-1/2 z-45 pointer-events-none opacity-0 scale-x-0"
+        >
+          <div className="w-full h-[2px] bg-gradient-to-r from-transparent via-amber-300 to-transparent shadow-[0_0_24px_#f59e0b,0_0_12px_#ffffff]" />
         </div>
       </div>
-    </div>
+
+      {/* SCROLL RUNWAY FOR HERO -> ABOUT TRANSITION (Zero GSAP pin-spacer!) */}
+      <div ref={portalRunwayRef} className="relative h-[140vh] pointer-events-none select-none">
+        <div id="about" className="absolute top-[115vh] pointer-events-none" />
+      </div>
+    </>
   );
 }

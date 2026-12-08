@@ -268,8 +268,10 @@ export default function SkillsSection() {
     <section
       id="skills"
       ref={sectionRef}
-      className="relative z-20 isolate w-full min-h-screen bg-[#000000] text-white py-24 md:py-32 px-6 md:px-14 lg:px-20 overflow-hidden select-none border-t border-amber-500/20"
+      className="relative z-20 isolate w-full min-h-screen bg-[#000000] text-white py-24 md:py-32 px-6 md:px-14 lg:px-20 overflow-hidden select-none border-t border-amber-500/35 shadow-[0_-40px_100px_rgba(0,0,0,0.98)]"
     >
+      {/* Glowing Golden Horizon Top Edge rising over Fixed About Me */}
+      <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400 to-transparent shadow-[0_0_24px_#f59e0b] pointer-events-none" />
       {/* Subtle Ambient Gold Radial Lighting (Zero CSS blur) */}
       <div
         className="absolute inset-0 pointer-events-none"

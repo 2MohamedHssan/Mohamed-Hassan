@@ -13,22 +13,35 @@ function Navbar() {
   
   useEffect(() => {
     let lastScrollY = window.scrollY;
+    let isShown = true;
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      const delta = currentScrollY - lastScrollY;
 
       if (currentScrollY < 50) {
+        if (!isShown) {
+          isShown = true;
+          setShowNav(true);
+        }
+        lastScrollY = currentScrollY;
+        return;
+      }
+
+      if (Math.abs(delta) < 8) return;
+
+      if (delta < 0 && !isShown) {
+        isShown = true;
         setShowNav(true);
-      } else if (currentScrollY < lastScrollY) {
-        setShowNav(true);
-      } else {
+      } else if (delta > 0 && isShown) {
+        isShown = false;
         setShowNav(false);
       }
 
       lastScrollY = currentScrollY;
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -44,10 +57,10 @@ function Navbar() {
       opacity: showNav ? 1 : 0,
     }}
   transition={{
-    duration: 0.3,
+    duration: 0.22,
     ease: "easeOut",
   }}
-  className="sticky top-0 z-50 w-full bg-[#000000]/85 backdrop-blur-xl border-b border-amber-500/20 shadow-[0_4px_30px_rgba(0,0,0,0.8)]"
+  className="fixed top-0 left-0 right-0 z-50 w-full bg-[#000000]/90 backdrop-blur-md border-b border-amber-500/20 shadow-[0_4px_30px_rgba(0,0,0,0.8)] will-change-transform"
 >
       <div className='flex items-center p-2 overflow-hidden justify-between w-full px-4 container mx-auto'>
         <div className='w-14 h-12 md:w-20 md:h-14 relative '>

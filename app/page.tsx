@@ -6,9 +6,12 @@ import Certifications from "@/components/sections/Certifications";
 
 export default function Home() {
   return (
-    <main className="flex-1 w-full bg-[#000000] text-white">
-      <HeroCinematic />
-      <SkillsSection />
+    <main className="flex-1 w-full bg-[#000000] text-white overflow-x-clip">
+      {/* Sticky Hero/About Stage stays fixed while Skills curtain glides cleanly over it */}
+      <div className="relative">
+        <HeroCinematic />
+        <SkillsSection />
+      </div>
       <ExperienceSection />
       <ProjectsSection />
       <Certifications />
