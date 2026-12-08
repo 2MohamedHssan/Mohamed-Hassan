@@ -696,7 +696,7 @@ export default function HeroCinematic() {
             />
             <div
               ref={weldSeamRef}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[3px] h-36 bg-gradient-to-b from-transparent via-amber-200 to-transparent shadow-[0_0_25px_#f59e0b] opacity-0 pointer-events-none z-35"
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-0.75 h-36 bg-linear-to-b from-transparent via-amber-200 to-transparent shadow-[0_0_25px_#f59e0b] opacity-0 pointer-events-none z-35"
             />
 
             <h1 className="relative text-5xl sm:text-8xl md:text-9xl lg:text-[10.5rem] font-black tracking-tight leading-none flex flex-wrap justify-center items-center gap-x-5 sm:gap-x-8 md:gap-x-12">
@@ -704,7 +704,7 @@ export default function HeroCinematic() {
                 <span ref={mohamedWordRef} style={{ transformStyle: 'preserve-3d' }} className="relative inline-block">
                   <span
                     style={CHROME_TEXT_STYLE}
-                    className="inline-block bg-clip-text text-transparent drop-shadow-[0_2px_1px_rgba(255,255,255,0.65)] drop-shadow-[0_15px_35px_rgba(0,0,0,0.95)]"
+                    className="inline-block bg-clip-text text-transparent drop-shadow-[0_2px_1px_rgba(255,255,255,0.65)]"
                   >
                     MOHAMED
                   </span>
@@ -723,7 +723,7 @@ export default function HeroCinematic() {
                 <span ref={hassanWordRef} style={{ transformStyle: 'preserve-3d' }} className="relative inline-block">
                   <span
                     style={CHROME_TEXT_STYLE}
-                    className="inline-block bg-clip-text text-transparent drop-shadow-[0_2px_1px_rgba(255,255,255,0.65)] drop-shadow-[0_15px_35px_rgba(0,0,0,0.95)]"
+                    className="inline-block bg-clip-text text-transparent drop-shadow-[0_2px_1px_rgba(255,255,255,0.65)]"
                   >
                     HASSAN
                   </span>
@@ -802,7 +802,7 @@ export default function HeroCinematic() {
               <div
                 ref={photoCardRef}
                 style={{ perspective: '1000px', transformStyle: 'preserve-3d' }}
-                className="relative w-[155px] sm:w-[215px] md:w-[260px] lg:w-[310px] aspect-[4/5] rounded-2xl p-2 bg-gradient-to-b from-amber-500/25 via-white/5 to-transparent border border-amber-500/40 shadow-[0_25px_60px_rgba(0,0,0,0.95)] opacity-0 shrink-0 pointer-events-auto group"
+                className="relative w-38.75 sm:w-53.75 md:w-65 lg:w-77.5 aspect-4/5 rounded-2xl p-2 bg-linear-to-b from-amber-500/25 via-white/5 to-transparent border border-amber-500/40 shadow-[0_25px_60px_rgba(0,0,0,0.95)] opacity-0 shrink-0 pointer-events-auto group"
               >
                 <span className="absolute -top-1.5 -left-1.5 text-amber-400 text-xs font-mono select-none">⌜</span>
                 <span className="absolute -top-1.5 -right-1.5 text-amber-400 text-xs font-mono select-none">⌝</span>
@@ -828,14 +828,14 @@ export default function HeroCinematic() {
                     }}
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
                 </div>
               </div>
 
               {/* ABOUT CONTENT */}
               <div
                 ref={aboutTextRef}
-                className="w-full max-w-[490px] flex flex-col justify-center text-center lg:text-left opacity-0 pointer-events-auto"
+                className="w-full max-w-122.5 flex flex-col justify-center text-center lg:text-left opacity-0 pointer-events-auto"
               >
                 <div className="about-cinematic-item inline-flex items-center gap-2 self-center lg:self-start px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase mb-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
@@ -844,7 +844,7 @@ export default function HeroCinematic() {
 
                 <h2 className="about-cinematic-item text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-none">
                   MOHAMED{' '}
-                  <span className="bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent">
+                  <span className="bg-linear-to-r from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent">
                     HASSAN
                   </span>
                 </h2>
@@ -858,11 +858,11 @@ export default function HeroCinematic() {
                 </p>
 
                 <div className="about-cinematic-item flex flex-wrap justify-center lg:justify-start gap-2 mt-3.5">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-amber-500/20 text-[11px] font-mono text-zinc-300">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/4 border border-amber-500/20 text-[11px] font-mono text-zinc-300">
                     <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
                     B.Sc. Computer Science
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-amber-500/20 text-[11px] font-mono text-zinc-300">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/4 border border-amber-500/20 text-[11px] font-mono text-zinc-300">
                     <MapPin className="w-3.5 h-3.5 text-amber-400" />
                     Nearly 2 Yrs Exp • Worldwide
                   </span>
@@ -874,7 +874,7 @@ export default function HeroCinematic() {
                     className="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-[11px] sm:text-xs font-mono text-amber-300 transition-colors cursor-pointer"
                   >
                     <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span className="truncate max-w-[165px] sm:max-w-none">{CONTACT.email}</span>
+                    <span className="truncate max-w-41.25 sm:max-w-none">{CONTACT.email}</span>
                     {copiedEmail ? <Check className="w-3 h-3 text-amber-400" /> : <Copy className="w-3 h-3 text-zinc-400" />}
                   </button>
 
@@ -929,7 +929,7 @@ export default function HeroCinematic() {
           style={{ top: '50%' }}
           className="absolute left-0 right-0 -translate-y-1/2 z-45 pointer-events-none opacity-0 scale-x-0"
         >
-          <div className="w-full h-[2px] bg-gradient-to-r from-transparent via-amber-300 to-transparent shadow-[0_0_24px_#f59e0b,0_0_12px_#ffffff]" />
+          <div className="w-full h-0.5 bg-linear-to-r from-transparent via-amber-300 to-transparent shadow-[0_0_24px_#f59e0b,0_0_12px_#ffffff]" />
         </div>
 
         <div
@@ -937,7 +937,7 @@ export default function HeroCinematic() {
           style={{ top: '50%' }}
           className="absolute left-0 right-0 -translate-y-1/2 z-45 pointer-events-none opacity-0 scale-x-0"
         >
-          <div className="w-full h-[2px] bg-gradient-to-r from-transparent via-amber-300 to-transparent shadow-[0_0_24px_#f59e0b,0_0_12px_#ffffff]" />
+          <div className="w-full h-0.5 bg-linear-to-r from-transparent via-amber-300 to-transparent shadow-[0_0_24px_#f59e0b,0_0_12px_#ffffff]" />
         </div>
       </div>
 

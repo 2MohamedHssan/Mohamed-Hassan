@@ -70,7 +70,7 @@ export default function Certifications() {
         </div>
         <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
           CERTIFIED{' '}
-          <span className="bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent">
             EXPERTISE
           </span>
         </h2>
@@ -90,9 +90,9 @@ export default function Certifications() {
         {images.map(({ title, subtitle, url }, idx) => (
           <div
             key={url}
-            className="certificate-card relative w-[85vw] sm:w-[75vw] lg:w-[65vw] max-w-[900px] h-screen flex items-center justify-center shrink-0 px-4 md:px-10"
+            className="certificate-card relative w-[85vw] sm:w-[75vw] lg:w-[65vw] max-w-225 h-screen flex items-center justify-center shrink-0 px-4 md:px-10"
           >
-            <div className="relative w-full aspect-[16/10] max-h-[70vh] rounded-3xl p-3 bg-[#09090c] border border-amber-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_24px_rgba(245,158,11,0.1)] group">
+            <div className="relative w-full aspect-16/10 max-h-[70vh] rounded-3xl p-3 bg-[#09090c] border border-amber-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_24px_rgba(245,158,11,0.1)] group">
               {/* Inner Card Container */}
               <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#050505]">
                 <Image
