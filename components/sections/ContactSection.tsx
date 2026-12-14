@@ -134,7 +134,7 @@ export default function ContactSection() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative z-[46] isolate w-full min-h-screen bg-[#000000] text-white py-28 md:py-36 px-5 sm:px-8 md:px-14 lg:px-24 overflow-x-clip select-none border-t border-amber-500/20"
+      className="relative z-46 isolate w-full min-h-screen bg-[#000000] text-white py-28 md:py-36 px-5 sm:px-8 md:px-14 lg:px-24 overflow-x-clip select-none border-t border-amber-500/20"
     >
       {/* Subtle Ambient Gold Radial Glow (Zero CSS blur) */}
       <div
@@ -261,17 +261,6 @@ export default function ContactSection() {
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>
-
-                {/* Location Pill */}
-                <div className="p-4 rounded-2xl bg-[#08080a] border border-amber-500/25 flex items-center gap-3 shadow-lg">
-                  <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/25 text-amber-400 shrink-0">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-mono text-zinc-400 block uppercase">LOCATION &amp; TIMEZONE</span>
-                    <span className="text-xs sm:text-sm font-mono text-white">Egypt (UTC+2) • Available Worldwide</span>
-                  </div>
-                </div>
               </div>
 
               {/* Social Channels */}
@@ -339,7 +328,7 @@ export default function ContactSection() {
                         disabled={isSubmitting}
                         placeholder="First Name"
                         {...register('firstName')}
-                        className={`w-full pl-10 pr-4 py-3 rounded-xl bg-white/[0.04] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors font-mono disabled:opacity-60 ${
+                        className={`w-full pl-10 pr-4 py-3 rounded-xl bg-white/4 border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors font-mono disabled:opacity-60 ${
                           errors.firstName
                             ? 'border-red-500/70 focus:border-red-400'
                             : 'border-white/15 focus:border-amber-400'
@@ -368,7 +357,7 @@ export default function ContactSection() {
                         disabled={isSubmitting}
                         placeholder="Last Name"
                         {...register('lastName')}
-                        className={`w-full pl-10 pr-4 py-3 rounded-xl bg-white/[0.04] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors font-mono disabled:opacity-60 ${
+                        className={`w-full pl-10 pr-4 py-3 rounded-xl bg-white/4 border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors font-mono disabled:opacity-60 ${
                           errors.lastName
                             ? 'border-red-500/70 focus:border-red-400'
                             : 'border-white/15 focus:border-amber-400'
@@ -400,7 +389,7 @@ export default function ContactSection() {
                         disabled={isSubmitting}
                         placeholder="name@company.com"
                         {...register('email')}
-                        className={`w-full pl-10 pr-4 py-3 rounded-xl bg-white/[0.04] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors font-mono disabled:opacity-60 ${
+                        className={`w-full pl-10 pr-4 py-3 rounded-xl bg-white/4 border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors font-mono disabled:opacity-60 ${
                           errors.email
                             ? 'border-red-500/70 focus:border-red-400'
                             : 'border-white/15 focus:border-amber-400'
@@ -429,7 +418,7 @@ export default function ContactSection() {
                         disabled={isSubmitting}
                         placeholder="Project inquiry or role"
                         {...register('subject')}
-                        className={`w-full pl-10 pr-4 py-3 rounded-xl bg-white/[0.04] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors font-mono disabled:opacity-60 ${
+                        className={`w-full pl-10 pr-4 py-3 rounded-xl bg-white/4 border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors font-mono disabled:opacity-60 ${
                           errors.subject
                             ? 'border-red-500/70 focus:border-red-400'
                             : 'border-white/15 focus:border-amber-400'
@@ -458,7 +447,7 @@ export default function ContactSection() {
                     disabled={isSubmitting}
                     placeholder="Tell me about your product, timeline, and requirements..."
                     {...register('message')}
-                    className={`w-full px-4 py-3 rounded-xl bg-white/[0.04] border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors font-mono resize-y min-h-[140px] disabled:opacity-60 ${
+                    className={`w-full px-4 py-3 rounded-xl bg-white/4 border text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors font-mono resize-y min-h-35 disabled:opacity-60 ${
                       errors.message
                         ? 'border-red-500/70 focus:border-red-400'
                         : 'border-white/15 focus:border-amber-400'
