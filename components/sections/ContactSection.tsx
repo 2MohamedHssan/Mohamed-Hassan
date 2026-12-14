@@ -151,7 +151,7 @@ export default function ContactSection() {
           <div>
             <div className="contact-reveal inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-xs tracking-[0.2em] uppercase mb-4 shadow-[0_0_20px_rgba(245,158,11,0.15)]">
               <MessageSquare className="w-3.5 h-3.5 text-amber-400" />
-              <span>06 // CONTACT ME</span>
+              <span>07 // CONTACT ME</span>
             </div>
             <h2 className="contact-reveal text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-none text-white">
               LET&apos;S BUILD{' '}

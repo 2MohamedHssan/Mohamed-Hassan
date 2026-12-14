@@ -55,7 +55,6 @@ export default function HeroCinematic() {
   const moltenMohamedRef = useRef<HTMLSpanElement | null>(null);
   const moltenHassanRef = useRef<HTMLSpanElement | null>(null);
   const subtitleRef = useRef<HTMLDivElement | null>(null);
-  const scrollPromptRef = useRef<HTMLAnchorElement | null>(null);
 
   // Impact FX Refs
   const seamFlashRef = useRef<HTMLDivElement | null>(null);
@@ -458,7 +457,6 @@ export default function HeroCinematic() {
       // Beat 1 (0.00 -> 0.28): Hero recedes gracefully in 3D depth
       scrubTl
         .to(scrollSubtitleRef.current, { opacity: 0, y: 12, duration: 0.14, ease: 'power1.out' }, 0)
-        .to(scrollPromptRef.current, { opacity: 0, y: 16, duration: 0.12, ease: 'power1.out' }, 0)
         .to(scrollMohamedRef.current, { xPercent: -35, scale: 0.88, opacity: 0, duration: 0.26, ease: 'power2.inOut' }, 0)
         .to(scrollHassanRef.current, { xPercent: 35, scale: 0.88, opacity: 0, duration: 0.26, ease: 'power2.inOut' }, 0)
         .to(weldSeamRef.current, { opacity: 0, duration: 0.16, ease: 'power1.out' }, 0.05);
@@ -755,17 +753,6 @@ export default function HeroCinematic() {
               </div>
             </div>
           </div>
-
-          <a
-            ref={scrollPromptRef}
-            href="#about"
-            className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-65 hover:opacity-100 transition-opacity cursor-pointer pointer-events-auto"
-          >
-            <div className="w-5 h-8 rounded-full border border-amber-400/40 flex items-start justify-center p-1">
-              <div className="w-1 h-2 rounded-full bg-amber-400 animate-bounce" />
-            </div>
-            <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-amber-300">SCROLL</span>
-          </a>
         </div>
 
         {/* ============================================================== */}
