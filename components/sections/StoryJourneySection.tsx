@@ -318,9 +318,6 @@ export default function StoryJourneySection() {
               </span>
             </h2>
           </div>
-          <p className="text-xs sm:text-sm font-mono text-zinc-400 max-w-md">
-            Scroll down through each stage — watch the live preview descend and dock smoothly across chapters.
-          </p>
         </div>
 
         {/* CHAPTER 1: CONTENT LEFT • VISUAL SLOT 1 RIGHT */}

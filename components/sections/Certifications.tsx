@@ -76,12 +76,6 @@ export default function Certifications() {
         </h2>
       </div>
 
-      {/* Top-Right Indicator */}
-      <div className="absolute top-8 right-6 md:right-14 z-20 pointer-events-none hidden sm:flex items-center gap-2 text-xs font-mono text-amber-300/80 bg-[#09090b]/95 px-3.5 py-1.5 rounded-full border border-amber-500/20">
-        <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-        <span>SCROLL HORIZONTALLY TO EXPLORE</span>
-      </div>
-
       {/* Horizontal Slider Track */}
       <div
         ref={sliderRef}

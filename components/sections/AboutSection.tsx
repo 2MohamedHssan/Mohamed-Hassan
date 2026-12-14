@@ -182,7 +182,8 @@ export default function AboutSection() {
               <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#050505]">
                 {/* Natural Color Photo (NO GRAYSCALE, NO BLUR) */}
                 <Image
-                  src="/mohamed.webp"
+                  // src="/mohamed.webp"
+                  src="/mohamed.jpg"
                   alt="Mohamed Hassan"
                   fill
                   sizes="(max-width: 768px) 100vw, 420px"

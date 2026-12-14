@@ -9,6 +9,7 @@ import FluidSimulation, {
 } from '@/components/ui/FluidSimulation';
 import { GithubIcon, LinkedinIcon, WhatsAppIcon } from '@/components/ui/SocialIcons';
 import { Mail, Phone, Copy, Check, GraduationCap, MapPin } from 'lucide-react';
+import { registerScrollTarget } from '@/lib/smoothScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -293,7 +294,7 @@ export default function HeroCinematic() {
     if (!viewport || !runway) return;
 
     const isReloadedScrolled = window.scrollY > 40;
-    let handleAboutAnchorClick: ((e: MouseEvent) => void) | null = null;
+    let unregisterAboutTarget: (() => void) | null = null;
 
     const ctx = gsap.context(() => {
       // 1. CINEMATIC FORGE COLLISION INTRO (Inner Elements Only)
@@ -562,24 +563,16 @@ export default function HeroCinematic() {
         ScrollTrigger.refresh();
       }
 
-      // Smooth anchor click handler for #about links (jumps right to settled About Me)
-      handleAboutAnchorClick = (e: MouseEvent) => {
-        const target = e.target as HTMLElement | null;
-        if (!target?.closest('a[href="#about"]')) return;
+      // Register dynamic settled #about destination for smooth navbar scrolling
+      unregisterAboutTarget = registerScrollTarget('#about', () => {
         const st = scrubTl.scrollTrigger;
-        if (st) {
-          e.preventDefault();
-          const destinationY = st.start + (st.end - st.start) * 0.92;
-          window.scrollTo({ top: destinationY, behavior: 'smooth' });
-        }
-      };
-
-      document.addEventListener('click', handleAboutAnchorClick);
+        return st ? st.start + (st.end - st.start) * 0.92 : 0;
+      });
     }, viewport);
 
     return () => {
-      if (handleAboutAnchorClick) {
-        document.removeEventListener('click', handleAboutAnchorClick);
+      if (unregisterAboutTarget) {
+        unregisterAboutTarget();
       }
       ctx.revert();
     };
@@ -798,7 +791,7 @@ export default function HeroCinematic() {
 
                 <div ref={portraitInnerMaskRef} className="relative w-full h-full rounded-xl overflow-hidden bg-[#050505]">
                   <Image
-                    src="/mohamed.webp"
+                    src="/mohamed.jpg"
                     alt="Mohamed Hassan"
                     fill
                     sizes="(max-width: 768px) 220px, 310px"

@@ -1,16 +1,22 @@
-'use client'
-import Image from 'next/image'
-import NavLinks from './NavLinks'
-import MobileBtn from './MobileBtn'
-import MobileMenue from './MobileMenue'
-import { useEffect, useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
-import { motion } from "framer-motion";
+'use client';
+
+import Image from 'next/image';
+import NavLinks from './NavLinks';
+import MobileBtn from './MobileBtn';
+import MobileMenue from './MobileMenue';
+import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { smoothScrollTo } from '@/lib/smoothScroll';
 
 function Navbar() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
   const [showNav, setShowNav] = useState(true);
-  
+
+  const handleNavigate = useCallback((href: string) => {
+    setOpen(false);
+    smoothScrollTo(href);
+  }, []);
+
   useEffect(() => {
     let lastScrollY = window.scrollY;
     let isShown = true;
@@ -41,44 +47,53 @@ function Navbar() {
       lastScrollY = currentScrollY;
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
-
 
   return (
     <motion.nav
       initial={{ y: 0 }}
       animate={{
-      y: showNav ? 0 : -100,
-      opacity: showNav ? 1 : 0,
-    }}
-  transition={{
-    duration: 0.22,
-    ease: "easeOut",
-  }}
-  className="fixed top-0 left-0 right-0 z-50 w-full bg-[#000000]/90 backdrop-blur-md border-b border-amber-500/20 shadow-[0_4px_30px_rgba(0,0,0,0.8)] will-change-transform"
->
-      <div className='flex items-center p-2 overflow-hidden justify-between w-full px-4 container mx-auto'>
-        <div className='w-14 h-12 md:w-20 md:h-14 relative '>
+        y: showNav ? 0 : -100,
+        opacity: showNav ? 1 : 0,
+      }}
+      transition={{
+        duration: 0.22,
+        ease: 'easeOut',
+      }}
+      className="fixed top-0 left-0 right-0 z-50 w-full bg-[#000000]/90 backdrop-blur-md border-b border-amber-500/20 shadow-[0_4px_30px_rgba(0,0,0,0.8)] will-change-transform"
+    >
+      <div className="flex items-center p-2 overflow-hidden justify-between w-full px-4 container mx-auto">
+        <a
+          href="#top"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavigate('#top');
+          }}
+          aria-label="Back to top"
+          className="w-14 h-12 md:w-20 md:h-14 relative block cursor-pointer"
+        >
           <Image
-            loading="eager" 
+            loading="eager"
             src="/logo.webp"
-            alt='logo' 
+            alt="logo"
             fill
             sizes="80px"
           />
-        </div>
-        <NavLinks/>
+        </a>
+        <NavLinks onNavigate={handleNavigate} />
         {/* Mobile Menu */}
-        <AnimatePresence>{open && <MobileMenue/>}</AnimatePresence>
-        <MobileBtn open={open} setOpen={setOpen}/>
+        <AnimatePresence>
+          {open && <MobileMenue onNavigate={handleNavigate} />}
+        </AnimatePresence>
+        <MobileBtn open={open} setOpen={setOpen} />
       </div>
     </motion.nav>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;

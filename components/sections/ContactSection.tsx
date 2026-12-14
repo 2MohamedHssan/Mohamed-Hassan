@@ -160,11 +160,6 @@ export default function ContactSection() {
               </span>
             </h2>
           </div>
-
-          <div className="contact-reveal flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-xs self-start md:self-auto">
-            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shadow-[0_0_8px_#f59e0b]" />
-            <span>AVAILABLE FOR WORLDWIDE CONTRACTS</span>
-          </div>
         </div>
 
         {/* ================= CONTENT DUAL GRID ================= */}
