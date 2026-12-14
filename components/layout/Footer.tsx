@@ -55,7 +55,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="https://www.linkedin.com/in/med0-hassan/"
+            href="https://www.linkedin.com/in/mohamed-hassan-frontend/"
             target="_blank"
             rel="noreferrer"
             title="LinkedIn"

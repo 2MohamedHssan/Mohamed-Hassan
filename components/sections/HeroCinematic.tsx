@@ -18,7 +18,7 @@ const CONTACT = {
   phone: '01121702436',
   whatsapp: '01013026172',
   github: 'https://github.com/2MohamedHssan',
-  linkedin: 'https://www.linkedin.com/in/med0-hassan/',
+  linkedin: 'https://www.linkedin.com/in/mohamed-hassan-frontend/',
 };
 
 // ==================== METALLIC CHROME GRADIENT STYLES ====================

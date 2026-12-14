@@ -381,12 +381,12 @@ export default function ProjectsSection() {
                 rel={hasPublicUrl ? 'noreferrer' : undefined}
                 title={item.note || `Open ${item.title}`}
                 onClick={!hasPublicUrl ? (e) => e.preventDefault() : undefined}
-                className={`group absolute w-[124px] sm:w-[156px] md:w-[172px] flex flex-col items-center will-change-transform ${
+                className={`group absolute w-31 sm:w-39 md:w-43 flex flex-col items-center will-change-transform ${
                   hasPublicUrl ? 'cursor-pointer' : 'cursor-default'
                 }`}
               >
                 {/* Sleek Showcase Frame (lifts smoothly upward on hover instead of scaling image) */}
-                <div className="relative w-full aspect-[3/4] rounded-[18px] sm:rounded-[20px] p-1.5 bg-gradient-to-b from-amber-300/60 via-zinc-700/40 to-zinc-900 border border-amber-500/40 border-t-amber-300/80 group-hover:border-amber-300 group-hover:-translate-y-4 sm:group-hover:-translate-y-5 group-hover:shadow-[0_16px_40px_rgba(245,158,11,0.22),0_26px_60px_rgba(0,0,0,0.98)] shadow-[0_-8px_25px_rgba(0,0,0,0.85),0_22px_50px_rgba(0,0,0,0.95)] transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform">
+                <div className="relative w-full aspect-3/4 rounded-[18px] sm:rounded-[20px] p-1.5 bg-linear-to-b from-amber-300/60 via-zinc-700/40 to-zinc-900 border border-amber-500/40 border-t-amber-300/80 group-hover:border-amber-300 group-hover:-translate-y-4 sm:group-hover:-translate-y-5 group-hover:shadow-[0_16px_40px_rgba(245,158,11,0.22),0_26px_60px_rgba(0,0,0,0.98)] shadow-[0_-8px_25px_rgba(0,0,0,0.85),0_22px_50px_rgba(0,0,0,0.95)] transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform">
                   <div className="relative w-full h-full rounded-[13px] sm:rounded-[15px] overflow-hidden bg-[#060608]">
                     <img
                       src={item.img}
@@ -395,8 +395,8 @@ export default function ProjectsSection() {
                       decoding="async"
                       className="w-full h-full object-cover object-top select-none"
                     />
-                    <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-200/80 to-transparent pointer-events-none" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/15 pointer-events-none" />
+                    <div className="absolute top-0 inset-x-0 h-[1.5px] bg-linear-to-r from-transparent via-amber-200/80 to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-black/15 pointer-events-none" />
                     <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/80 border border-amber-400/40 text-amber-300 group-hover:bg-amber-400 group-hover:text-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
                       {!hasPublicUrl || isRestricted ? (
                         <Lock className="w-3 h-3" />

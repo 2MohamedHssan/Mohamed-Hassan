@@ -276,7 +276,8 @@ export default function SkillsWebGLCore({
 
     let isVisible = false;
     let rafId: number | null = null;
-    const clock = new THREE.Clock();
+    const startTimeMs = performance.now();
+    let lastTimeMs = startTimeMs;
 
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -295,8 +296,10 @@ export default function SkillsWebGLCore({
         return;
       }
 
-      const dt = Math.min(clock.getDelta(), 0.05);
-      const elapsed = clock.elapsedTime;
+      const nowMs = performance.now();
+      const dt = Math.min((nowMs - lastTimeMs) / 1000, 0.05);
+      lastTimeMs = nowMs;
+      const elapsed = (nowMs - startTimeMs) / 1000;
 
       smoothPointer.lerp(targetPointer, 0.08);
       rippleAgeRef.current = Math.min(rippleAgeRef.current + dt * 1.4, 8.0);
@@ -330,7 +333,7 @@ export default function SkillsWebGLCore({
       ([entry]) => {
         isVisible = entry.isIntersecting;
         if (isVisible && rafId === null) {
-          clock.getDelta();
+          lastTimeMs = performance.now();
           rafId = requestAnimationFrame(animate);
         }
       },
